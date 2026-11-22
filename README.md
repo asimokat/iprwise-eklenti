@@ -21,6 +21,7 @@ Multiple plugin manifests live side by side in this single repository so each cl
 | `skills/refusal-triage` | Triaging WIPO Madrid provisional refusals and national office actions (`madrid_mark`, `madrid_refusals`, `ip_deadline`, `goods_services_terms`). |
 | `skills/ip-watch-and-leads` | Competitor Madrid/PCT portfolio audits (`competitor_filings`, `pct_applicant_tracker`, `non_use_candidates`) and jurisdiction practice digests (`open_tasks`, `domain_gaps`, `madrid_renewals`, `madrid_office_leads`, `mark_watch_matches`). |
 | `skills/get-started` | Onboarding guide and starter prompts. |
+| `deepseek-harness/` | DeepSeek Harness (`~/.dsh`) patch fragment, verification rules, and Windows/macOS/Linux installer scripts (`kur.ps1`, `kur.sh`). |
 | `llms-install.md`, `assets/logo-400.png` | 1-prompt automated setup instructions and 400×400 icon for Cline. |
 
 ## Setup across AI clients
@@ -40,6 +41,9 @@ Multiple plugin manifests live side by side in this single repository so each cl
 | **Kiro** | Open **Powers → Add Custom Power** and enter `https://github.com/asimokat/iprwise-eklenti`. |
 | **Zed** | Add `iprwise` under `context_servers` in Zed `settings.json` using `"command": {"path": "npx", "args": ["-y", "mcp-remote", "https://www.iprwise.com/mcp"]}`. |
 | **Goose** | Run `goose configure` → **Add Extension** → **Remote Extension (Streamable HTTP)** → URL `https://www.iprwise.com/mcp`, or add to `~/.config/goose/config.yaml`. |
+| **DeepSeek Harness** | Generate a Personal MCP API Key (`iprw_key_...`) at [iprwise.com/ai](https://www.iprwise.com/ai), then run `powershell -ExecutionPolicy Bypass -File deepseek-harness\kur.ps1` (Windows) or `bash deepseek-harness/kur.sh` (macOS/Linux) and fully restart DeepSeek Harness. |
+| **xAI Grok API, Groq API, Mistral, Perplexity, LibreChat, Open WebUI** | Connect `https://www.iprwise.com/mcp` via OAuth (Mistral Le Chat, Perplexity) or pass `Authorization: Bearer iprw_key_...` (generated at [iprwise.com/ai](https://www.iprwise.com/ai)). |
+| **Poe, Coze, Dify, n8n, Make, Custom GPT Actions** | Import the OpenAPI 3.1 schema `https://www.iprwise.com/openapi.json` (6 zero-auth endpoints + 25-tool `/api/mcp/tools/{toolName}` REST bridge). |
 
 ### Tools (25 read-only tools)
 
@@ -142,6 +146,9 @@ Bu depo, [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwis
 | **Kiro** | Powers → Add Custom Power → `https://github.com/asimokat/iprwise-eklenti` |
 | **Cline** | Cline'a `https://github.com/asimokat/iprwise-eklenti` deposundaki `llms-install.md` dosyasına göre kurmasını söyleyin ve **Authenticate** düğmesine basın. |
 | **Cursor, VS Code, Windsurf, Zed, Goose** | Streamable HTTP MCP sunucusu olarak `https://www.iprwise.com/mcp` adresini ekleyin (yalnız stdio destekleyenlerde `npx -y mcp-remote https://www.iprwise.com/mcp`). |
+| **DeepSeek Harness (`~/.dsh`)** | [iprwise.com/ai](https://www.iprwise.com/ai) sayfasından kişisel anahtarınızı (`iprw_key_...`) üretip `powershell -ExecutionPolicy Bypass -File deepseek-harness\kur.ps1` (veya `bash deepseek-harness/kur.sh`) çalıştırın; ardından DeepSeek Harness'ı sistem tepsisinden tamamen kapatıp yeniden açın (`mcp__iprwise__*` aletleri görünür). |
+| **xAI Grok API, Groq API, Mistral, Perplexity, LibreChat, Open WebUI** | `https://www.iprwise.com/mcp` adresine OAuth (Mistral, Perplexity) veya `Authorization: Bearer iprw_key_...` başlığıyla bağlanın. |
+| **Poe, Coze, Dify, n8n, Make, Custom GPT Actions** | OpenAPI 3.1 şemasını içe aktarın: `https://www.iprwise.com/openapi.json` |
 
 İlk kullanımda tarayıcıda `iprwise.com` onay sayfası açılır; ücretsiz bir IPRwise hesabıyla (Google, LinkedIn, Microsoft veya e-posta) giriş yapıp **İzin ver** (`Allow`) demeniz yeterlidir. 25 aletin tamamı salt okunurdur; soru metinleri ve alet parametreleri kaydedilmez ([KVKK ve Gizlilik, Bölüm 4](https://www.iprwise.com/kvkk)).
 

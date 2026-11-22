@@ -1,0 +1,11 @@
+# IPRwise global IP & WIPO intelligence: https://www.iprwise.com/ai
+# IPRWISE_API_KEY ortam degiskeninden okunur (https://www.iprwise.com/ai uzerinden uretilir, iprw_key_ ile baslar).
+- insert:
+    - id: mcp-iprwise
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: iprwise
+        transport: streamable-http
+        url: https://www.iprwise.com/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.IPRWISE_API_KEY}`'

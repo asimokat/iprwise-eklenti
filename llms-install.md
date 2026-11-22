@@ -24,12 +24,13 @@ IPRwise (`https://www.iprwise.com`) is a hosted remote MCP server for global int
 ```
 
 3. Save the file. When the server asks for authorization, ask the user to click **Authenticate** for `iprwise` in Cline's MCP Servers view. An `iprwise.com` page opens in the browser: the user signs in with their IPRwise account (Google, LinkedIn, Microsoft, or e-mail) and clicks **Allow**.
-4. If an older MCP client cannot perform Streamable HTTP OAuth directly, configure `"command": "npx"` and `"args": ["-y", "mcp-remote", "https://www.iprwise.com/mcp"]`, which opens the same browser OAuth consent page.
+4. If an MCP client cannot open a browser OAuth window (e.g., DeepSeek Harness, xAI Grok API, Groq API, n8n, LibreChat, Open WebUI), ask the user to generate a Personal MCP API Key (`iprw_key_...`) at https://www.iprwise.com/ai and pass `"headers": { "Authorization": "Bearer <key>" }` (never invent a key). Older stdio-only clients can also use `"command": "npx", "args": ["-y", "mcp-remote", "https://www.iprwise.com/mcp"]`.
 5. Verify the connection: the server exposes 25 read-only tools (`country_ip_facts`, `filing_routes`, `ip_deadline`, `official_fees`, `find_attorneys`, `madrid_mark`, `madrid_refusals`, `open_tasks`, etc.). Call `filing_routes` with `countries: ["TR"]`; the response should confirm that Türkiye has been a Madrid Protocol member since `1 January 1999`.
 
-## Other MCP clients
+## Other MCP & OpenAPI clients
 
-Add `https://www.iprwise.com/mcp` as a Streamable HTTP MCP server. Clients supporting OAuth 2.1 (DCR or CIMD) open the browser sign-in automatically on first use.
+- **Remote MCP (`https://www.iprwise.com/mcp`):** Supports both OAuth 2.1 + PKCE (DCR & CIMD) and Personal Bearer Keys (`Authorization: Bearer iprw_key_...` generated at https://www.iprwise.com/ai) for DeepSeek Harness, xAI Grok Responses API, Groq Compound/Responses API, Mistral Le Chat, Perplexity, LibreChat, Open WebUI, and n8n.
+- **OpenAPI 3.1 (`https://www.iprwise.com/openapi.json`):** For non-MCP platforms (Poe, Coze, Dify, Make, LangChain, Custom GPT Actions), import `https://www.iprwise.com/openapi.json` for 6 instant zero-auth endpoints plus the 25-tool `/api/mcp/tools/{toolName}` REST bridge.
 
 ## Optional skills
 
