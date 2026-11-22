@@ -1,0 +1,35 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "iprwise",
+  "displayName": "IPRwise",
+  "version": "1.2.0",
+  "description": "IPRwise global IP & WIPO intelligence (25 read-only tools): country IP facts for 191 jurisdictions with official sources, filing routes, statutory deadlines, official fees, Madrid/Hague/PCT data, 25,000+ IP attorneys and open tasks.",
+  "logo": "assets/antigravity-logo.png",
+  "suggestedPrompts": [
+    "What is the trademark opposition period in Viet Nam? Cite the official source.",
+    "Which of Viet Nam, Thailand and Indonesia can we reach through the Madrid Protocol?",
+    "Find trademark attorneys in Istanbul."
+  ],
+  "author": {
+    "name": "IPRwise",
+    "email": "info@iprwise.com",
+    "url": "https://www.iprwise.com"
+  },
+  "homepage": "https://www.iprwise.com/ai",
+  "repository": "https://github.com/asimokat/iprwise-eklenti",
+  "license": "MIT",
+  "keywords": [
+    "intellectual-property",
+    "trademark",
+    "patent",
+    "industrial-design",
+    "wipo",
+    "madrid-protocol",
+    "hague-system",
+    "pct",
+    "ip-attorney",
+    "foreign-associate",
+    "nice-classification",
+    "mcp"
+  ]
+}
