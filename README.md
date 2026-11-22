@@ -1,5 +1,7 @@
 # IPRwise: Universal AI & MCP Plugin
 
+[![mcptry](https://mcptry.com/badge/com.iprwise/mcp)](https://mcptry.com/servers/com.iprwise/mcp)
+
 ![IPRwise](assets/iprwise-512.png)
 
 This repository connects AI coding tools, IDEs, and desktop agents to **[IPRwise](https://www.iprwise.com)** ([iprwise.com/ai](https://www.iprwise.com/ai)), the global network of trademark and patent attorneys, via the hosted remote MCP server at `https://www.iprwise.com/mcp` (**25 read-only tools**, **5 skills**, and always-on citation guardrails).
