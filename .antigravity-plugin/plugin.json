@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "iprwise",
   "displayName": "IPRwise",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "IPRwise global IP & WIPO intelligence (25 read-only tools): country IP facts for 191 jurisdictions with official sources, filing routes, statutory deadlines, official fees, Madrid/Hague/PCT data, 25,000+ IP attorneys and open tasks.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [

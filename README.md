@@ -19,6 +19,7 @@ Multiple plugin manifests live side by side in this single repository so each cl
 | `gemini-extension.json` | Native extension manifest for Gemini CLI and Qwen Code. |
 | `plugin.json`, `mcp.json` | Agent Plugins manifest and Streamable HTTP MCP config for OpenAI Codex, GitHub Copilot, Cursor, and Kiro Powers. |
 | `rules/AGENTS.md` | Always-on verification rules (never invent deadlines, official fees, POA rules, treaty dates, or attorney contact details; cite official sources). |
+| `agents/refusal-auditor.md`, `agents/filing-planner.md` | Specialist Google Antigravity subagents for WIPO provisional refusal triage and multi-country IP filing strategy. |
 | `skills/filing-strategy` | Multi-country trademark, patent, and design filing plan (treaties, `ip_deadline`, `official_fees`, `nice_2027_check`). |
 | `skills/foreign-associate` | Selecting and instructing local IP counsel (`country_ip_facts`, `find_attorneys`, `attorney_profile`, instruction letter). |
 | `skills/refusal-triage` | Triaging WIPO Madrid provisional refusals and national office actions (`madrid_mark`, `madrid_refusals`, `ip_deadline`, `goods_services_terms`). |
