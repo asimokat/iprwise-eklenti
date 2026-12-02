@@ -2,6 +2,7 @@
 
 [![IPRwise MCP connector](https://glama.ai/mcp/connectors/com.iprwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.iprwise/mcp)
 [![mcptry](https://mcptry.com/badge/com.iprwise/mcp)](https://mcptry.com/servers/com.iprwise/mcp)
+[![IPRwise on Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1339983&theme=neutral)](https://www.producthunt.com/products/iprwise?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-iprwise)
 
 ![IPRwise](assets/iprwise-512.png)
 
