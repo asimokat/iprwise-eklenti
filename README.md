@@ -1,6 +1,7 @@
 # IPRwise: Universal AI & MCP Plugin
 
 [![IPRwise MCP connector](https://glama.ai/mcp/connectors/com.iprwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.iprwise/mcp)
+[![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dasimokat%252Fiprwise-eklenti%26metric%3Drelease)](https://hol.org/registry/plugins/asimokat%2Fiprwise-eklenti?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=asimokat%2Fiprwise-eklenti&ref=plugin-author-847694a3)
 [![mcptry](https://mcptry.com/badge/com.iprwise/mcp)](https://mcptry.com/servers/com.iprwise/mcp)
 [![IPRwise on Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1339983&theme=neutral)](https://www.producthunt.com/products/iprwise?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-iprwise)
 
