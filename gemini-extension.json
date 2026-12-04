@@ -1,6 +1,6 @@
 {
   "name": "iprwise",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "IPRwise global IP & WIPO intelligence (25 read-only tools): country IP facts for 191 jurisdictions with official sources, filing routes, statutory deadlines, official fees, Madrid/Hague/PCT data, 25,000+ IP attorneys and open tasks.",
   "mcpServers": {
     "iprwise": {
