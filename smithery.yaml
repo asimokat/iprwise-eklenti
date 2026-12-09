@@ -3,9 +3,10 @@ runtime: remote
 name: com.iprwise/mcp
 displayName: "IPRwise: Trademark, Patent & WIPO IP"
 description: >-
-  Global trademark, patent, industrial design & WIPO intelligence (25 read-only MCP tools):
+  Global trademark, patent, industrial design & WIPO/EPO intelligence (27 read-only MCP tools):
   191-country IP rules, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT
-  statutory deadlines & official fees, provisional refusal triage, Nice 2027, brand watch & 25K+ IP attorneys.
+  statutory deadlines & official fees, EPO OPS global patent search & INPADOC family/legal status,
+  provisional refusal triage, Nice 2027, brand watch & 25K+ IP attorneys.
 homepage: https://www.iprwise.com/ai
 remote:
   type: streamable-http
