@@ -1,9 +1,9 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "iprwise",
-  "displayName": "IPRwise",
-  "version": "1.2.3",
-  "description": "IPRwise global IP & WIPO intelligence (25 read-only tools): country IP facts for 191 jurisdictions with official sources, filing routes, statutory deadlines, official fees, Madrid/Hague/PCT data, 25,000+ IP attorneys and open tasks.",
+  "displayName": "IPRwise: Trademark, Patent & WIPO IP",
+  "version": "1.2.4",
+  "description": "IPRwise global trademark, patent, industrial design & WIPO intelligence (25 read-only MCP tools): 191-country IP rules with official sources, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT statutory deadlines & official fees, provisional refusal & office action triage, Nice 2027 goods/services check, trademark watch, competitor filings, non-use cancellation, domain gaps, 25,000+ IP attorneys & open tasks (marka, patent, tasarim).",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
     "What is the trademark opposition period in Viet Nam? Cite the official source.",
@@ -19,17 +19,30 @@
   "repository": "https://github.com/asimokat/iprwise-eklenti",
   "license": "MIT",
   "keywords": [
-    "intellectual-property",
     "trademark",
     "patent",
+    "intellectual-property",
     "industrial-design",
     "wipo",
     "madrid-protocol",
-    "hague-system",
     "pct",
-    "ip-attorney",
-    "foreign-associate",
+    "hague-system",
+    "uspto",
+    "euipo",
+    "epo",
+    "provisional-refusal",
+    "office-action",
     "nice-classification",
-    "mcp"
+    "goods-and-services",
+    "official-fees",
+    "ip-deadline",
+    "ip-attorney",
+    "patent-attorney",
+    "foreign-associate",
+    "trademark-watch",
+    "non-use-cancellation",
+    "domain-gap",
+    "marka-tescil",
+    "turkpatent"
   ]
 }

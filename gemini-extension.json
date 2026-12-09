@@ -1,7 +1,7 @@
 {
   "name": "iprwise",
-  "version": "1.2.3",
-  "description": "IPRwise global IP & WIPO intelligence (25 read-only tools): country IP facts for 191 jurisdictions with official sources, filing routes, statutory deadlines, official fees, Madrid/Hague/PCT data, 25,000+ IP attorneys and open tasks.",
+  "version": "1.2.4",
+  "description": "IPRwise global trademark, patent, industrial design & WIPO intelligence (25 read-only MCP tools): 191-country IP rules with official sources, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT statutory deadlines & official fees, provisional refusal & office action triage, Nice 2027 goods/services check, trademark watch, competitor filings, non-use cancellation, domain gaps, 25,000+ IP attorneys & open tasks (marka, patent, tasarim).",
   "mcpServers": {
     "iprwise": {
       "httpUrl": "https://www.iprwise.com/mcp"

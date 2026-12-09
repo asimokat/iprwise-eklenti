@@ -1,0 +1,16 @@
+# Smithery / Arcade Remote Streamable HTTP MCP Manifest — IPRwise
+runtime: remote
+name: com.iprwise/mcp
+displayName: "IPRwise: Trademark, Patent & WIPO IP"
+description: >-
+  Global trademark, patent, industrial design & WIPO intelligence (25 read-only MCP tools):
+  191-country IP rules, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT
+  statutory deadlines & official fees, provisional refusal triage, Nice 2027, brand watch & 25K+ IP attorneys.
+homepage: https://www.iprwise.com/ai
+remote:
+  type: streamable-http
+  url: https://www.iprwise.com/mcp
+  auth:
+    type: oauth2
+    authorizationServerMetadataUrl: https://www.iprwise.com/.well-known/oauth-authorization-server
+    protectedResourceMetadataUrl: https://www.iprwise.com/.well-known/oauth-protected-resource/mcp
