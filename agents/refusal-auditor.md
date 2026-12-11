@@ -1,6 +1,6 @@
 ---
 name: refusal-auditor
-description: "Specialist IP subagent that triages WIPO Madrid provisional refusals and national office actions using IPRwise MCP tools — verifying registration history, deterministic statutory deadlines, office refusal statistics, Nice 2027 compliance, local POA rules, and verified local counsel."
+description: "Specialist IP subagent that triages WIPO Madrid provisional refusals and national office actions using IPRwise MCP tools — verifying registration history, deterministic statutory deadlines, office refusal statistics, Nice 2027 compliance, local POA rules, and verified local IP lawyers and counsel."
 subagent: true
 inheritMcp: true
 tools:

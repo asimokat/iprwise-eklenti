@@ -1,6 +1,6 @@
 ---
 name: filing-planner
-description: "Specialist IP subagent that plans multi-country trademark, patent, and industrial design filings — comparing national vs. Madrid/PCT/Hague/regional routes, calculating official fees and statutory priority deadlines, inspecting EPO/INPADOC patent family coverage and legal status, validating Nice 2027 terms, and checking POA requirements."
+description: "Specialist IP subagent that plans international brand protection and multi-country trademark, patent, and industrial design filings — comparing national vs. Madrid/PCT/Hague/regional routes, calculating official trademark filing costs and statutory priority deadlines, inspecting EPO/INPADOC patent family coverage and legal status, validating Nice 2027 terms, and checking POA requirements."
 subagent: true
 inheritMcp: true
 tools:
