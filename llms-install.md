@@ -1,6 +1,6 @@
 # IPRwise MCP server: installation guide for AI agents
 
-IPRwise (`https://www.iprwise.com`) is a hosted remote MCP server for global intellectual property practice (191 jurisdictions' IP rules with official sources, international filing routes, statutory deadlines, official trademark fees, EPO Open Patent Services global patent search & INPADOC family/legal status dossiers, WIPO Madrid/Hague/PCT data, 25,000+ IP attorneys, and open cross-border IP requests). There is nothing to clone, build, or run locally. Do not install packages.
+IPRwise (`https://www.iprwise.com`) is a hosted remote MCP server for global brand protection and intellectual property practice (191 jurisdictions' IP rules with official sources, international filing routes, statutory deadlines, official trademark filing costs/fees, EPO Open Patent Services global patent search & INPADOC family/legal status dossiers, WIPO Madrid/Hague/PCT data, 25,000+ IP lawyers and attorneys, and open cross-border IP requests). There is nothing to clone, build, or run locally. Do not install packages.
 
 - Endpoint: `https://www.iprwise.com/mcp` (always include `www.`)
 - Transport: Streamable HTTP
