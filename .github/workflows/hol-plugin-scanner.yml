@@ -1,5 +1,6 @@
 # HOL AI Plugin Scanner: scores this repository on every push and pull request.
-# - Read-only token, no secrets, checkout credentials are not persisted.
+# - Read-only contents + OIDC id-token: write (for report_to_hol), no secrets,
+#   checkout credentials are not persisted.
 # - Every action is pinned to a full commit SHA; the scanner wheel is verified
 #   against a committed SHA-256 and PyPI provenance before it runs.
 # Guide: https://github.com/hashgraph-online/awesome-ai-plugins/blob/main/SCANNER_GUIDE.md
@@ -12,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: hol-plugin-scanner-${{ github.ref }}
@@ -31,3 +33,4 @@ jobs:
           plugin_dir: "."
           min_score: 75
           fail_on_severity: none
+          report_to_hol: true
