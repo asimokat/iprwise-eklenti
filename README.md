@@ -35,7 +35,7 @@ Multiple plugin manifests live side by side in this single repository so each cl
 
 | Client | How to install & connect |
 |---|---|
-| **Claude** (`claude.ai`, Desktop, Claude Code) | Dedicated Claude repo: **Customize → Plugins → Add marketplace → `asimokat/iprwise-claude-eklenti`**, or in Claude Code: `claude plugin marketplace add asimokat/iprwise-claude-eklenti && claude plugin install iprwise@iprwise` (connector only: `claude mcp add --transport http --scope user iprwise https://www.iprwise.com/mcp`). |
+| **Claude** (`claude.ai`, Desktop, Claude Code) | Official Anthropic Connector Directory: **[claude.ai/directory/connectors/iprwise](https://claude.ai/directory/connectors/iprwise)**, or with bundled skills via **Customize → Plugins → Add marketplace → `asimokat/iprwise-claude-eklenti`**, or in Claude Code: `claude plugin marketplace add asimokat/iprwise-claude-eklenti && claude plugin install iprwise@iprwise` (connector only: `claude mcp add --transport http --scope user iprwise https://www.iprwise.com/mcp`). |
 | **ChatGPT** | Install [IPRwise on ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6add4fdcfe108191b262e938b47ad7a1) and sign in with your IPRwise account. |
 | **Google Antigravity** | Run `agy plugin install https://github.com/asimokat/iprwise-eklenti` (or clone into `~/.gemini/config/plugins/iprwise` and restart Antigravity). Remove any duplicate manual `iprwise` entry from user `mcp_config.json`. |
 | **Cursor** | In `.cursor/mcp.json` or **Cursor Settings → MCP → Add new global MCP server**, add `{"mcpServers": {"iprwise": {"url": "https://www.iprwise.com/mcp"}}}` and complete browser sign-in. |
@@ -168,7 +168,7 @@ Bu depo, [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwis
 
 | Araç | Kurulum |
 |---|---|
-| **Claude** (`claude.ai`, Masaüstü, Claude Code) | `asimokat/iprwise-claude-eklenti` pazarını ekleyin veya `claude mcp add --transport http --scope user iprwise https://www.iprwise.com/mcp` çalıştırın. |
+| **Claude** (`claude.ai`, Masaüstü, Claude Code) | Resmî Anthropic Claude Dizini: **[claude.ai/directory/connectors/iprwise](https://claude.ai/directory/connectors/iprwise)** veya skill paketiyle `asimokat/iprwise-claude-eklenti` pazarını ekleyin ya da `claude mcp add --transport http --scope user iprwise https://www.iprwise.com/mcp` çalıştırın. |
 | **ChatGPT** | [ChatGPT'de IPRwise](https://chatgpt.com/plugins/plugin_asdk_app_6add4fdcfe108191b262e938b47ad7a1) sayfasından kurup IPRwise hesabınızla giriş yapın. |
 | **Google Antigravity** | `agy plugin install https://github.com/asimokat/iprwise-eklenti` |
 | **Gemini CLI / Qwen Code** | `gemini extensions install https://github.com/asimokat/iprwise-eklenti` · `qwen extensions install asimokat/iprwise-eklenti` |
