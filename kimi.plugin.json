@@ -1,0 +1,57 @@
+{
+  "name": "iprwise",
+  "version": "1.4.1",
+  "description": "IPRwise intellectual property (IP) plugin: global brand protection, trademark, patent, industrial design & WIPO/EPO/USPTO intelligence (32 read-only MCP tools): 191-country IP rules with official sources, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT statutory deadlines & trademark filing costs/fees, EPO Open Patent Services (OPS) global patent search & INPADOC family/legal status, official USPTO TSDR trademark status, TTAB/TMA proceedings & USPTO Patent File Wrapper dossiers, provisional refusal & office action triage, Nice 2027 goods/services check, WIPO MGS goods/services wording & translations, brand watch, competitor filings, non-use cancellation, domain gaps, 25,000+ IP lawyers & attorneys and open tasks (fikri mülkiyet, marka, patent, tasarım, avukat, maliyet).",
+  "keywords": [
+    "trademark",
+    "patent",
+    "intellectual-property",
+    "industrial-design",
+    "brand-protection",
+    "wipo",
+    "madrid-protocol",
+    "pct",
+    "hague-system",
+    "uspto",
+    "euipo",
+    "epo",
+    "provisional-refusal",
+    "office-action",
+    "nice-classification",
+    "official-fees",
+    "trademark-cost",
+    "ip-deadline",
+    "ip-attorney",
+    "ip-lawyer",
+    "patent-attorney",
+    "foreign-associate",
+    "trademark-watch",
+    "non-use-cancellation",
+    "turkpatent"
+  ],
+  "author": {
+    "name": "IPRwise",
+    "email": "info@iprwise.com"
+  },
+  "homepage": "https://www.iprwise.com/ai",
+  "license": "MIT",
+  "skills": "./skills",
+  "agents": [],
+  "systemPromptPath": "./rules/AGENTS.md",
+  "mcpServers": {
+    "iprwise": {
+      "transport": "http",
+      "url": "https://www.iprwise.com/mcp",
+      "auth": "oauth"
+    }
+  },
+  "interface": {
+    "displayName": "IPRwise: Global Trademark, Patent & WIPO IP",
+    "shortDescription": "32 read-only IP tools: 191-country rules, deadlines, fees, WIPO/EPO/USPTO & IP lawyers.",
+    "longDescription": "Connect Kimi to IPRwise (32 read-only MCP tools + 5 IP workflow skills): 191-country IP rules with verbatim official quotes, Paris/PCT/Madrid/Hague filing routes, 12-office statutory deadline calculator (CNIPA, JPO, KIPO, USPTO, EPO, EUIPO, TURKPATENT, WIPO, UKIPO, DPMA, CIPO, IPAU), 13-office trademark fee schedules + WIPO Madrid CHF calculator, WIPO MGS 24-language official goods/services wording, Nice 2027 audit, EPO OPS v3.2 global patent & INPADOC family dossiers, official USPTO TSDR & Patent File Wrapper dossiers, WIPO provisional refusal triage, and 25,000+ international IP attorneys.",
+    "developerName": "IPRwise",
+    "websiteURL": "https://www.iprwise.com/ai",
+    "defaultLocale": "en",
+    "locales": "./.kimi-plugin/locales"
+  }
+}
