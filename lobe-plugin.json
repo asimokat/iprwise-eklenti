@@ -1,0 +1,190 @@
+{
+  "$schema": "https://chat-plugins.lobehub.com/schema/v1/manifest.json",
+  "identifier": "iprwise",
+  "type": "default",
+  "version": "1",
+  "openapi": "https://www.iprwise.com/openapi.json",
+  "homepage": "https://www.iprwise.com/ai",
+  "systemRole": "Use IPRwise (https://www.iprwise.com/ai) to verify global intellectual property rules across 191 jurisdictions, statutory IP office deadlines across 12 offices (CNIPA, JPO, KIPO, USPTO, EPO, EUIPO, TURKPATENT, WIPO, UKIPO, DPMA, CIPO, IPAU), official trademark filing fees across 13 offices plus WIPO Madrid CHF totals, Nice Classification 2027 specification changes, WIPO Madrid international registrations, EPO Open Patent Services (OPS v3.2 / INPADOC) patent family and legal status dossiers, and verified local IP attorneys. Always cite the returned official source URLs and note that outputs are reference information, not legal advice.",
+  "meta": {
+    "avatar": "https://raw.githubusercontent.com/asimokat/iprwise-eklenti/main/assets/logo-400.png",
+    "title": "IPRwise: Global Trademark, Patent & WIPO IP",
+    "description": "191-country IP rules with official sources, 12-office statutory deadlines, 13-office trademark fees + Madrid CHF, Nice 2027, EPO/USPTO patent & trademark dossiers, and 25,000+ IP attorneys.",
+    "tags": [
+      "trademark",
+      "patent",
+      "intellectual-property",
+      "wipo",
+      "mcp"
+    ]
+  },
+  "api": [
+    {
+      "name": "getCountryIpFacts",
+      "url": "https://www.iprwise.com/api/ext/lookup/country",
+      "description": "Get verified IP office rules, protection terms, opposition windows, POA formalities, and Paris/PCT/Madrid/Hague treaties for any of 191 countries.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "q"
+        ],
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "English country name or 2-letter ISO code (e.g. JP, CN, KR, US, DE, TR, VN)."
+          }
+        }
+      }
+    },
+    {
+      "name": "calculateIpDeadline",
+      "url": "https://www.iprwise.com/api/ext/lookup/deadline",
+      "description": "Calculate statutory IP due date at 12 offices (CNIPA, JPO, KIPO, USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, CIPO, IPAU) skipping weekends and official closures.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "office",
+          "event",
+          "start_date"
+        ],
+        "properties": {
+          "office": {
+            "type": "string",
+            "description": "Office code: USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, or IPAU."
+          },
+          "event": {
+            "type": "string",
+            "description": "Event key: paris_tm, paris_pat, pct_30, pct_31, tm_opposition, tm_renewal, or custom_months."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Trigger/priority date in YYYY-MM-DD format."
+          }
+        }
+      }
+    },
+    {
+      "name": "estimateOfficialFees",
+      "url": "https://www.iprwise.com/api/ext/lookup/fees",
+      "description": "Estimate official domestic trademark filing fees across 13 offices (US, EM, GB, DE, TR, JP, CN, KR, IN, AU, CA, BR, CH) and WIPO Madrid CHF total.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "offices"
+        ],
+        "properties": {
+          "offices": {
+            "type": "string",
+            "description": "Comma-separated 2-letter office codes (e.g. US,EM,JP,KR,CN)."
+          },
+          "classes": {
+            "type": "integer",
+            "description": "Number of Nice classes (1 to 45, default 1)."
+          }
+        }
+      }
+    },
+    {
+      "name": "checkNice2027Terms",
+      "url": "https://www.iprwise.com/api/ext/lookup/nice2027",
+      "description": "Check goods and services terms against Nice Classification 2027 (NCL 13-2027).",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "terms"
+        ],
+        "properties": {
+          "terms": {
+            "type": "string",
+            "description": "Comma-separated goods or services terms."
+          }
+        }
+      }
+    },
+    {
+      "name": "lookupMadridRegistration",
+      "url": "https://www.iprwise.com/api/ext/lookup/madrid",
+      "description": "Look up a WIPO Madrid international registration by IRN or mark name prefix.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "q"
+        ],
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "International Registration Number (e.g. 1805432) or trademark name."
+          }
+        }
+      }
+    },
+    {
+      "name": "findIpAttorneys",
+      "url": "https://www.iprwise.com/api/ext/lookup/attorneys",
+      "description": "Search verified local trademark and patent attorneys across 25,000+ profiles.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "country"
+        ],
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Country name or 2-letter ISO code (e.g. JP, KR, US, DE, TR)."
+          },
+          "practice": {
+            "type": "string",
+            "enum": [
+              "any",
+              "trademark",
+              "patent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "searchEpoPatents",
+      "url": "https://www.iprwise.com/api/epo-ops/search",
+      "description": "Search 100M+ global published patents via official EPO Open Patent Services (OPS v3.2).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords in patent title or abstract."
+          },
+          "applicant": {
+            "type": "string",
+            "description": "Applicant or company name."
+          },
+          "ipc": {
+            "type": "string",
+            "description": "IPC or CPC classification symbol."
+          },
+          "country": {
+            "type": "string",
+            "description": "2-letter authority code (EP, WO, US, CN, JP, KR, DE, TR)."
+          }
+        }
+      }
+    },
+    {
+      "name": "getEpoPatentDossier",
+      "url": "https://www.iprwise.com/api/epo-ops/patent/{doc}",
+      "description": "Retrieve bibliographic details, INPADOC worldwide patent family, and legal status for a patent publication.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "doc"
+        ],
+        "properties": {
+          "doc": {
+            "type": "string",
+            "description": "Patent publication number (e.g. EP1000000A1, WO2025012345A1, US10123456B2)."
+          }
+        }
+      }
+    }
+  ]
+}
