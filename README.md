@@ -1,4 +1,6 @@
 # IPRwise: Universal AI & MCP Plugin
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-asimokat-iprwise-eklenti-81275d0a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-asimokat-iprwise-eklenti-81275d0a)
+
 
 [![IPRwise MCP connector](https://glama.ai/mcp/connectors/com.iprwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.iprwise/mcp)
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dasimokat%252Fiprwise-eklenti%26metric%3Drelease)](https://hol.org/registry/plugins/asimokat%2Fiprwise-eklenti?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=asimokat%2Fiprwise-eklenti&ref=plugin-author-847694a3)

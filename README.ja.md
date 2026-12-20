@@ -1,4 +1,6 @@
 # IPRwise：グローバル商標・特許・WIPO知財インテリジェンス AIプラグイン（32種の読み取り専用MCPツール）
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-asimokat-iprwise-eklenti-81275d0a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-asimokat-iprwise-eklenti-81275d0a)
+
 
 **言語 / Languages:** [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Türkçe](README.md#türkçe)
 

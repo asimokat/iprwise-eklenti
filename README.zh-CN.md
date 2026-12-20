@@ -1,4 +1,6 @@
 # IPRwise：全球商标、专利与 WIPO 涉外知识产权 AI 插件（32 个只读 MCP 工具）
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-asimokat-iprwise-eklenti-81275d0a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-asimokat-iprwise-eklenti-81275d0a)
+
 
 **语言 / Languages:** [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Türkçe](README.md#türkçe)
 
