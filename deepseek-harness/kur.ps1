@@ -1,6 +1,6 @@
 ﻿# IPRwise küresel fikri mülkiyet ve WIPO veri sunucusunu DeepSeek Harness'a ekler.
 #   1) Profilin cordis.patch.yml dosyasına mcp-iprwise girdisini ekler; önce yedek alır.
-#   2) 5 IPRwise skill'ini ~/.dsh/skills/iprwise-* altına kopyalar.
+#   2) 6 IPRwise skill'ini ~/.dsh/skills/iprwise-* altına kopyalar.
 #   3) Çalışma kurallarını ~/.dsh/AGENTS.md içine işaretli bölüm olarak yazar.
 #   4) IPRWISE_API_KEY tanımlı değilse anahtarı gizli olarak sorar; boş geçilebilir.
 #      -AnahtarYenile: tanımlı olsa da yeni anahtarı sorar.
@@ -41,6 +41,7 @@ $skillKok = Join-Path $dsh 'skills'
 New-Item -ItemType Directory -Force -Path $skillKok | Out-Null
 $skillEsleme = @{
   'filing-strategy'    = 'iprwise-filing-strategy'
+  'pre-filing-check'   = 'iprwise-pre-filing-check'
   'foreign-associate'  = 'iprwise-foreign-associate'
   'refusal-triage'     = 'iprwise-refusal-triage'
   'ip-watch-and-leads' = 'iprwise-watch-and-leads'

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "iprwise",
   "displayName": "IPRwise: Trademark, Patent & WIPO IP",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Trademark, patent and design intelligence: 191-country IP rules, WIPO Madrid, PCT and Hague data, deadlines, official fees and 25,000+ IP attorneys.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [

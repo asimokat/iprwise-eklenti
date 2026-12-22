@@ -1,11 +1,11 @@
-# IPRwise: 글로벌 상표·특허·WIPO 지식재산(IP) AI 플러그인 (32개 읽기 전용 MCP 도구)
+# IPRwise: 글로벌 상표·특허·WIPO 지식재산(IP) AI 플러그인 (36개 읽기 전용 MCP 도구)
 
 **언어 / Languages:** [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Türkçe](README.md#türkçe)
 
 [![IPRwise MCP connector](https://glama.ai/mcp/connectors/com.iprwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.iprwise/mcp)
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dasimokat%252Fiprwise-eklenti%26metric%3Drelease)](https://hol.org/registry/plugins/asimokat%2Fiprwise-eklenti)
 
-**[IPRwise](https://www.iprwise.com)**([iprwise.com/ai](https://www.iprwise.com/ai))는 변리사, 특허법인, 기업 지식재산(IP) 법무팀 및 해외로 진출하는 K-브랜드·기술 기업을 전 세계 검증된 현지 변리사·지식재산 변호사와 직접 연결(플랫폼 수수료 0%)하는 글로벌 IP 네트워크입니다. 본 저장소는 호스팅형 원격 MCP 서버(`https://www.iprwise.com/mcp`)와 OpenAPI 3.1 REST 브리지를 통해 **Claude**, **ChatGPT**, **Dify**, **Coze**, **Kimi**, **Cursor**, **Google Antigravity**, **Naver Whale / Chrome 브라우저** 환경에 **32개 읽기 전용 지식재산 도구**와 **5개 해외 출원·거절대응 실무 스킬(`SKILL.md`)**을 제공합니다.
+**[IPRwise](https://www.iprwise.com)**([iprwise.com/ai](https://www.iprwise.com/ai))는 변리사, 특허법인, 기업 지식재산(IP) 법무팀 및 해외로 진출하는 K-브랜드·기술 기업을 전 세계 검증된 현지 변리사·지식재산 변호사와 직접 연결(플랫폼 수수료 0%)하는 글로벌 IP 네트워크입니다. 본 저장소는 호스팅형 원격 MCP 서버(`https://www.iprwise.com/mcp`)와 OpenAPI 3.1 REST 브리지를 통해 **Claude**, **ChatGPT**, **Dify**, **Coze**, **Kimi**, **Cursor**, **Google Antigravity**, **Naver Whale / Chrome 브라우저** 환경에 **36개 읽기 전용 지식재산 도구**와 **6개 해외 출원·거절대응 실무 스킬(`SKILL.md`)**을 제공합니다.
 
 > **할루시네이션 방지 설계:** 191개 관할권의 지식재산 법규는 공식 출처 URL 및 원문 인용과 함께 제공됩니다. 법정기한 계산기는 한국 특허청(`KIPO`)을 포함한 주요 12개청의 주말 및 공휴일 일정을 자동 반영하며, 지정상품 번역은 AI 추측 대신 **WIPO 마드리드 지정상품·서비스업 매니저(MGS)의 한국어 포함 24개 언어 공식 표기 및 지정국 수리 여부**를 실시간 조회합니다.
 
@@ -24,24 +24,25 @@
 
 ---
 
-## 2. 32개 읽기 전용 지식재산 도구 요약
+## 2. 36개 읽기 전용 지식재산 도구 요약
 
 1. **국가별 IP 법규·조약 및 해외 현지 대리인 디렉터리 (7개):**
    - `country_ip_facts`: 191개 국가/지역의 상표·특허·실용신안·디자인 존속기간, 이의신청 기간, 불사용 취소심판 요건, 재외자 현지 대리인 선임 의무, 위임장(POA 공증/아포스티유/단순서명) 요건 및 출원 언어(공식 출처 URL 및 원문 인용 포함).
    - `filing_routes`: 최대 25개국 동시 조회로 파리조약, PCT, 마드리드 의정서, 헤이그 협정 및 지역청(EUIPO, EPO, BOIP, EAPO, OAPI, ARIPO) 발효일 확인.
    - `find_attorneys` / `attorney_profile`: 전 세계 25,000명 이상의 현지 변리사 및 IP 변호사 디렉터리(자격 검증된 IPRwise 회원 우선 표시).
    - `open_tasks`(해외 IP 업무 의뢰 요약), `ip_news`(각국 특허청 관납료·법령 개정 소식), `nice_2027_check`(2027년 1월 1일 시행 니스 국제분류 제13판 2027 개정 점검).
-2. **법정기한 및 공식 관납료 계산기 (2개):**
-   - `ip_deadline`: 주요 **12개청**(`KIPO`, `USPTO`, `EPO`, `EUIPO`, `JPO`, `CNIPA`, `TR` 튀르키예 특허청, `WIPO`, `UKIPO`, `DPMA`, `CIPO`, `IPAU`)의 조약 우선권 기한, PCT 국내단계 진입기한, 거절이유통지(OA)·가거절 응답기한을 주말 및 공휴일을 건너뛰어 정확히 계산.
+2. **법정기한 및 공식 관납료 계산기 (3개):**
+   - `ip_deadline`: 주요 **12개청**(`KIPO`, `USPTO`, `EPO`, `EUIPO`, `JPO`, `CNIPA`, `TR` 튀르키예 특허청, `WIPO`, `UKIPO`, `DPMA`, `CIPO`, `IPAU`)의 조약 우선권 기한, PCT 국내단계 진입기한, 거절이유통지(OA) 응답기한을 주말 및 공휴일을 건너뛰어 정확히 계산.
    - `official_fees`: 주요 **13개청** 개별 국내 상표 출원 관납료와 **WIPO 마드리드 국제출원 수수료(CHF)** 를류수·지정국별로 비교 계산(현지 대리인 수수료와 명확히 구분).
+   - `ip_invoice_ledes_audit`: 해외 대리인 청구서에 기재된 상표 관납료를 같은 13개청의 공식 요금표와 대조해 일치 여부나 차액을 표시하고 LEDES 1998B 청구 행을 생성.
 3. **유럽특허청 EPO OPS v3.2 글로벌 특허 및 INPADOC 패밀리 (2개):**
    - `epo_patent_search` / `epo_patent_dossier`: 전 세계 1억 건 이상의 특허 문헌 검색, 서지사항, **INPADOC 글로벌 패밀리 국가별 진입 현황** 및 법적 상태(Legal Status) 이벤트를 공식 Espacenet 링크와 함께 제공.
-4. **미국특허상표청 USPTO 공식 실시간 기록 (4개):**
-   - `uspto_trademark_status`(USPTO TSDR 미국 연방 상표 실시간 상태 및 심사이력), `uspto_trademark_proceedings`(미국 TMA 불사용 직권취소/재심사 및 TTAB 심판 기록), `uspto_patent_search` / `uspto_patent_dossier`(USPTO Patent File Wrapper 심사관 정보, 양도이력, 계속출원 계보 및 심사 트랜잭션).
-5. **WIPO 마드리드·헤이그 디자인·PCT 데이터 (12개):**
-   - `madrid_mark`, `madrid_refusals`(마드리드 가거절 통지 및 응답 마감일), `madrid_office_scorecard`(관할청별 거절률·심사기간 통계), `goods_services_terms`(지정국별 빈발 보정/거절 상품명), **`madrid_goods_services`(WIPO MGS 실시간 조회: 한국어를 포함한 24개 언어 공식 지정상품 표기 및 지정국 수리 여부 확인)**, `madrid_top_representatives`, `competitor_filings`, `brand_expansions`, `non_use_candidates`, `hague_designs`, `pct_national_phase_leads`, `pct_applicant_tracker`.
-6. **회원 관할청 및 브랜드 워치 도구 (5개):**
-   - `domain_gaps`, `madrid_renewals`, `madrid_office_leads`, `madrid_portfolio`, `mark_watch_matches`.
+4. **미국특허상표청 USPTO 공식 실시간 기록 (5개):**
+   - `uspto_trademark_status`(USPTO TSDR 미국 연방 상표 실시간 상태 및 심사이력), `uspto_trademark_proceedings`(미국 TMA 불사용 직권취소/재심사 및 TTAB 심판 기록), `uspto_patent_search` / `uspto_patent_dossier`(USPTO Patent File Wrapper 심사관 정보, 양도이력, 계속출원 계보 및 심사 트랜잭션), `uspto_ids_sb08`(인용문헌의 중복을 제거하고 IDS용 PTO/SB/08a-b 서식의 4개 구역 순서로 정리한 작업용 목록).
+5. **WIPO 마드리드·헤이그 디자인·PCT 데이터 (13개):**
+   - `madrid_mark`, `madrid_refusals`(마드리드 가거절 통지 및 응답 마감일), `madrid_refusal_pack`(가거절 1건별 대응 패키지: 지정국 관청별 응답기간(예: 중국 15일, 미국 6개월)에 따른 마감일, 거절된 지정상품 표현 점검, 현지 대리인·위임장 요건), `madrid_office_scorecard`(관할청별 거절률·심사기간 통계), `goods_services_terms`(지정국별 빈발 보정/거절 상품명), **`madrid_goods_services`(WIPO MGS 실시간 조회: 한국어를 포함한 24개 언어 공식 지정상품 표기 및 지정국 수리 여부 확인)**, `madrid_top_representatives`, `competitor_filings`, `brand_expansions`, `non_use_candidates`, `hague_designs`, `pct_national_phase_leads`, `pct_applicant_tracker`.
+6. **회원 관할청 및 브랜드 워치 도구 (6개):**
+   - `domain_gaps`, `madrid_renewals`, `madrid_office_leads`, `madrid_portfolio`, `mark_watch_matches`, `madrid_logo_search`(비엔나 도형분류 코드로 마드리드 도형상표 검색).
 
 ---
 

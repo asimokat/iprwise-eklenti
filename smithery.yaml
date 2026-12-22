@@ -3,7 +3,7 @@ runtime: remote
 name: com.iprwise/mcp
 displayName: "IPRwise: Trademark, Patent & WIPO IP"
 description: >-
-  Global brand protection, trademark, patent, industrial design & WIPO/EPO/USPTO intelligence (32 read-only MCP tools):
+  Global brand protection, trademark, patent, industrial design & WIPO/EPO/USPTO intelligence (36 read-only MCP tools):
   191-country IP rules, Paris/PCT/Madrid/Hague filing routes, USPTO/EUIPO/EPO/TURKPATENT
   statutory deadlines & filing costs/fees, EPO OPS global patent search & INPADOC family/legal status,
   official USPTO TSDR trademark status, TTAB/TMA proceedings & USPTO Patent File Wrapper dossiers,

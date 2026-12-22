@@ -1,11 +1,11 @@
-# IPRwise：グローバル商標・特許・WIPO知財インテリジェンス AIプラグイン（32種の読み取り専用MCPツール）
+# IPRwise：グローバル商標・特許・WIPO知財インテリジェンス AIプラグイン（36種の読み取り専用MCPツール）
 
 **言語 / Languages:** [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Türkçe](README.md#türkçe)
 
 [![IPRwise MCP connector](https://glama.ai/mcp/connectors/com.iprwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.iprwise/mcp)
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dasimokat%252Fiprwise-eklenti%26metric%3Drelease)](https://hol.org/registry/plugins/asimokat%2Fiprwise-eklenti)
 
-**[IPRwise](https://www.iprwise.com)**（[iprwise.com/ai](https://www.iprwise.com/ai)）は、弁理士・特許法律事務所・企業の知的財産部門と、世界各国の本人確認済み知財弁護士・現地代理人をダイレクト（プラットフォーム手数料 0%）につなぐグローバル知財ネットワークです。本リポジトリは、ホスト型リモートMCPサーバー `https://www.iprwise.com/mcp` および OpenAPI 3.1 RESTブリッジを通じて、**Dify**、**Coze**、**Kimi**、**Claude**、**ChatGPT**、**Cursor**、**Google Antigravity**、**Gemini CLI / Qwen Code** に **32種の読み取り専用知財ツール**と **5種の知財実務ワークフロースキル（`SKILL.md`）** を提供します。
+**[IPRwise](https://www.iprwise.com)**（[iprwise.com/ai](https://www.iprwise.com/ai)）は、弁理士・特許法律事務所・企業の知的財産部門と、世界各国の本人確認済み知財弁護士・現地代理人をダイレクト（プラットフォーム手数料 0%）につなぐグローバル知財ネットワークです。本リポジトリは、ホスト型リモートMCPサーバー `https://www.iprwise.com/mcp` および OpenAPI 3.1 RESTブリッジを通じて、**Dify**、**Coze**、**Kimi**、**Claude**、**ChatGPT**、**Cursor**、**Google Antigravity**、**Gemini CLI / Qwen Code** に **36種の読み取り専用知財ツール**と **6種の知財実務ワークフロースキル（`SKILL.md`）** を提供します。
 
 > **ハルシネーション防止設計：** 191法域の知財法規はすべて公式URLと原文引用付き。法定期限は各庁（JPO・USPTO・EPO・EUIPO・CNIPA・KIPO・トルコ特許庁・WIPO等）の閉庁日カレンダーを反映して算出。指定商品・役務の翻訳はAIの推測ではなく **WIPO Madrid Goods & Services Manager（MGS）の日本語を含む24言語公式データ** と指定官庁ごとの受入可否を照会します。
 
@@ -24,24 +24,25 @@
 
 ---
 
-## 2. 収録されている32種の読み取り専用ツール
+## 2. 収録されている36種の読み取り専用ツール
 
 1. **各国知財制度・条約・現地代理人ディレクトリ（7ツール）：**
    - `country_ip_facts`：191の国・地域の商標・特許・実用新案・意匠の存続期間、異議申立期間、不使用取消審判の期間、在外者の現地代理人選任義務、委任状（POA：公証・アポスティーユ・署名のみ）の方式要件、出願言語を公式ソース引用付きで返却。
    - `filing_routes`：最大25カ国を一括照会し、パリ条約・PCT・マドプロ・ハーグ協定および地域知財庁（EUIPO、EPO、BOIP、EAPO、OAPI、ARIPO）の効力発生日を確認。
    - `find_attorneys` / `attorney_profile`：世界25,000名以上の知財弁護士・弁理士ディレクトリ（資格確認済みIPRwiseメンバーを優先表示）。
    - `open_tasks`（クロスボーダー知財案件の公開概要）、`ip_news`（各国特許庁の料金改定・法改正アナウンス）、`nice_2027_check`（2027年1月1日発効のニース国際分類第13版2027年テキスト変更チェック）。
-2. **法定期限・官庁費用シミュレーター（2ツール）：**
-   - `ip_deadline`：主要 **12庁**（`JPO`、`USPTO`、`EPO`、`EUIPO`、`CNIPA`、`KIPO`、`TR` トルコ特許商標庁、`WIPO`、`UKIPO`、`DPMA`、`CIPO`、`IPAU`）の優先権主張期限、PCT国内移行期限、オフィスアクション・暫定拒絶応答期限を土日・公式閉庁日をスキップして確定計算。
+2. **法定期限・官庁費用シミュレーター（3ツール）：**
+   - `ip_deadline`：主要 **12庁**（`JPO`、`USPTO`、`EPO`、`EUIPO`、`CNIPA`、`KIPO`、`TR` トルコ特許商標庁、`WIPO`、`UKIPO`、`DPMA`、`CIPO`、`IPAU`）の優先権主張期限、PCT国内移行期限、オフィスアクション応答期限を土日・公式閉庁日をスキップして確定計算。
    - `official_fees`：主要 **13庁** の国内商標出願印紙代と **WIPOマドプロ出願費用（CHF）** をクラス数・指定国別に比較試算（現地代理人費用とは明確に分離）。
+   - `ip_invoice_ledes_audit`：現地代理人の請求書に記載された商標の庁費用を同じ13庁の公式料金表と照合し、一致または差額を示して LEDES 1998B 形式の請求明細を出力。
 3. **欧州特許庁 EPO OPS v3.2 グローバル特許・INPADOC包袋（2ツール）：**
    - `epo_patent_search` / `epo_patent_dossier`：世界1億件超の特許公報検索、書誌情報、**INPADOCパテントファミリーの主要国カバレッジ・未移行国**、および法的状態（Legal Status）イベントを公式Espacenetリンク付きで取得。
-4. **米国特許商標庁 USPTO 公式データツール（4ツール）：**
-   - `uspto_trademark_status`（USPTO TSDRによる米国連邦商標の最新ステータス・指定商品・審査履歴）、`uspto_trademark_proceedings`（TMA不使用取消・再審査およびTTAB審判検索）、`uspto_patent_search` / `uspto_patent_dossier`（USPTO Patent File Wrapperによる審査官情報・譲渡履歴・継続出願関係・包袋トランザクション）。
-5. **WIPO マドプロ・ハーグ意匠・PCTデータ（12ツール）：**
-   - `madrid_mark`、`madrid_refusals`（マドプロ暫定拒絶通報と応答期限）、`madrid_office_scorecard`（指定官庁別の拒絶率・審査期間統計）、`goods_services_terms`（指定官庁で削除・補正対象となりやすい表示）、**`madrid_goods_services`（WIPO MGSライブ照会：日本語を含む24言語の公式商品・役務表示と指定官庁での受入可否）**、`madrid_top_representatives`、`competitor_filings`、`brand_expansions`、`non_use_candidates`、`hague_designs`、`pct_national_phase_leads`、`pct_applicant_tracker`。
-6. **メンバー向け官庁・ウォッチングツール（5ツール）：**
-   - `domain_gaps`、`madrid_renewals`、`madrid_office_leads`、`madrid_portfolio`、`mark_watch_matches`。
+4. **米国特許商標庁 USPTO 公式データツール（5ツール）：**
+   - `uspto_trademark_status`（USPTO TSDRによる米国連邦商標の最新ステータス・指定商品・審査履歴）、`uspto_trademark_proceedings`（TMA不使用取消・再審査およびTTAB審判検索）、`uspto_patent_search` / `uspto_patent_dossier`（USPTO Patent File Wrapperによる審査官情報・譲渡履歴・継続出願関係・包袋トランザクション）、`uspto_ids_sb08`（引用文献の重複を除き、IDS用様式 PTO/SB/08a-b の4区分に並べた作業用リスト）。
+5. **WIPO マドプロ・ハーグ意匠・PCTデータ（13ツール）：**
+   - `madrid_mark`、`madrid_refusals`（マドプロ暫定拒絶通報と応答期限）、`madrid_refusal_pack`（暫定拒絶1件ごとの対応パック：指定官庁ごとの応答期間（例：中国15日、米国6か月）に基づく応答期限、拒絶された商品・役務表示の確認、現地代理人・委任状の要件）、`madrid_office_scorecard`（指定官庁別の拒絶率・審査期間統計）、`goods_services_terms`（指定官庁で削除・補正対象となりやすい表示）、**`madrid_goods_services`（WIPO MGSライブ照会：日本語を含む24言語の公式商品・役務表示と指定官庁での受入可否）**、`madrid_top_representatives`、`competitor_filings`、`brand_expansions`、`non_use_candidates`、`hague_designs`、`pct_national_phase_leads`、`pct_applicant_tracker`。
+6. **メンバー向け官庁・ウォッチングツール（6ツール）：**
+   - `domain_gaps`、`madrid_renewals`、`madrid_office_leads`、`madrid_portfolio`、`mark_watch_matches`、`madrid_logo_search`（ウィーン図形分類によるマドプロ図形商標の検索）。
 
 ---
 

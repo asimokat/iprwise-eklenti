@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the IPRwise MCP server, 5 IP workflow skills, and verification rules into DeepSeek Harness (~/.dsh).
+# Installs the IPRwise MCP server, 6 IP workflow skills, and verification rules into DeepSeek Harness (~/.dsh).
 # Usage: bash deepseek-harness/kur.sh [profile]
 set -euo pipefail
 
@@ -29,7 +29,7 @@ PY
 echo "Updated MCP patch: $PATCH_FILE"
 
 mkdir -p "$DSH/skills"
-for pair in "filing-strategy:iprwise-filing-strategy" "foreign-associate:iprwise-foreign-associate" "refusal-triage:iprwise-refusal-triage" "ip-watch-and-leads:iprwise-watch-and-leads" "get-started:iprwise-get-started"; do
+for pair in "filing-strategy:iprwise-filing-strategy" "pre-filing-check:iprwise-pre-filing-check" "foreign-associate:iprwise-foreign-associate" "refusal-triage:iprwise-refusal-triage" "ip-watch-and-leads:iprwise-watch-and-leads" "get-started:iprwise-get-started"; do
   src="${pair%%:*}"
   dst="${pair##*:}"
   if [[ -d "$REPO/skills/$src" ]]; then
@@ -37,7 +37,7 @@ for pair in "filing-strategy:iprwise-filing-strategy" "foreign-associate:iprwise
     cp -R "$REPO/skills/$src" "$DSH/skills/$dst"
   fi
 done
-echo "Copied 5 IPRwise skills to $DSH/skills"
+echo "Copied 6 IPRwise skills to $DSH/skills"
 
 AGENTS_FILE="$DSH/AGENTS.md"
 if [[ -f "$AGENTS_FILE" ]]; then

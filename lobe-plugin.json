@@ -54,11 +54,15 @@
           },
           "event": {
             "type": "string",
-            "description": "Event key: paris_tm, paris_pat, pct_30, pct_31, tm_opposition, tm_renewal, or custom_months."
+            "description": "Event key: paris_tm, paris_pt, pct, uspto_oa_3, epo_r71_4, tm_renewal_6, or custom (then also send months). Not for Madrid provisional refusals: their period depends on the refusing office."
           },
           "start_date": {
             "type": "string",
             "description": "Trigger/priority date in YYYY-MM-DD format."
+          },
+          "months": {
+            "type": "integer",
+            "description": "Length of the period in months (1 to 240); required when event is custom."
           }
         }
       }
