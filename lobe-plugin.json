@@ -5,11 +5,11 @@
   "version": "1",
   "openapi": "https://www.iprwise.com/openapi.json",
   "homepage": "https://www.iprwise.com/ai",
-  "systemRole": "Use IPRwise (https://www.iprwise.com/ai) to verify global intellectual property rules across 191 jurisdictions, statutory IP office deadlines across 12 offices (CNIPA, JPO, KIPO, USPTO, EPO, EUIPO, TURKPATENT, WIPO, UKIPO, DPMA, CIPO, IPAU), official trademark filing fees across 13 offices plus WIPO Madrid CHF totals, Nice Classification 2027 specification changes, WIPO Madrid international registrations, EPO Open Patent Services (OPS v3.2 / INPADOC) patent family and legal status dossiers, and verified local IP attorneys. Always cite the returned official source URLs and note that outputs are reference information, not legal advice.",
+  "systemRole": "Use IPRwise (https://www.iprwise.com/ai) to verify global intellectual property rules across 191 jurisdictions, statutory IP office deadlines across 12 offices (CNIPA, JPO, KIPO, USPTO, EPO, EUIPO, TURKPATENT, WIPO, UKIPO, DPMA, CIPO, IPAU), official trademark filing fees across 13 offices plus WIPO Madrid CHF totals, Nice Classification 2027 specification changes, WIPO Madrid international registrations, EPO Open Patent Services (OPS v3.2 / INPADOC) patent family and legal status dossiers, and local IP attorneys (verified IPRwise members first). For a WIPO Madrid provisional refusal call getWipoRefusalPack first; calculateIpDeadline with madrid_ref_2, date_type and basis is the second source. If the two give different last days, work to the earlier one until local counsel confirms the later one, and keep the words estimated and earliest possible when a result uses them. Never compute a deadline or a fee from memory. Keep unpublished inventions and private client details out of the calls. Always cite the returned official source URLs and note that outputs are reference information, not legal advice.",
   "meta": {
     "avatar": "https://raw.githubusercontent.com/asimokat/iprwise-eklenti/main/assets/logo-400.png",
     "title": "IPRwise: Global Trademark, Patent & WIPO IP",
-    "description": "191-country IP rules with official sources, 12-office statutory deadlines, 13-office trademark fees + Madrid CHF, Nice 2027, EPO/USPTO patent & trademark dossiers, and 25,000+ IP attorneys.",
+    "description": "191-country IP rules with official sources, 12-office statutory deadlines, 13-office trademark fees + Madrid CHF, Nice 2027, WIPO Madrid lookups and refusal packs, EPO patent search and dossiers, official-fee invoice check, and 25,000+ IP attorneys.",
     "tags": [
       "trademark",
       "patent",
@@ -39,7 +39,7 @@
     {
       "name": "calculateIpDeadline",
       "url": "https://www.iprwise.com/api/ext/lookup/deadline",
-      "description": "Calculate statutory IP due date at 12 offices (CNIPA, JPO, KIPO, USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, CIPO, IPAU) skipping weekends and official closures.",
+      "description": "Calculate the last day of an IP period at 12 offices (CNIPA, JPO, KIPO, USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, CIPO, IPAU), skipping weekends and official closures. Show ruleText and warning with the date; dueDate is null when no date can be calculated.",
       "parameters": {
         "type": "object",
         "required": [
@@ -54,15 +54,41 @@
           },
           "event": {
             "type": "string",
-            "description": "Event key: paris_tm, paris_pt, pct, uspto_oa_3, epo_r71_4, tm_renewal_6, or custom (then also send months). Not for Madrid provisional refusals: their period depends on the refusing office."
+            "enum": [
+              "paris_tm",
+              "paris_pt",
+              "pct",
+              "uspto_oa_3",
+              "epo_r71_4",
+              "madrid_ref_2",
+              "tm_renewal_6",
+              "custom"
+            ],
+            "description": "Kind of period: paris_tm (trademark priority), paris_pt (patent priority), pct (national phase), uspto_oa_3, epo_r71_4, madrid_ref_2 (reply to a Madrid provisional refusal, not at EPO or WIPO; then also send date_type and basis), tm_renewal_6 (renewal grace period), or custom (then also send months)."
           },
           "start_date": {
             "type": "string",
-            "description": "Trigger/priority date in YYYY-MM-DD format."
+            "description": "Trigger or priority date in YYYY-MM-DD format. For madrid_ref_2: the date that date_type names."
           },
           "months": {
             "type": "integer",
             "description": "Length of the period in months (1 to 240); required when event is custom."
+          },
+          "date_type": {
+            "type": "string",
+            "enum": [
+              "wipo",
+              "office"
+            ],
+            "description": "Only for madrid_ref_2: start_date is the WIPO notification date (wipo, default) or the date on the office's refusal letter (office). It can change the last day."
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "ex_officio",
+              "opposition"
+            ],
+            "description": "Only for madrid_ref_2: refusal raised by the office itself (ex_officio, default) or based on a third party's opposition (opposition). It can change the last day."
           }
         }
       }
@@ -84,6 +110,14 @@
           "classes": {
             "type": "integer",
             "description": "Number of Nice classes (1 to 45, default 1)."
+          },
+          "origin": {
+            "type": "string",
+            "description": "Two-letter code of the Office of Origin for the WIPO Madrid Art. 9sexies rules (e.g. TR, EM, US)."
+          },
+          "color": {
+            "type": "boolean",
+            "description": "Set true if the Madrid mark is in color (higher basic fee)."
           }
         }
       }
@@ -100,7 +134,7 @@
         "properties": {
           "terms": {
             "type": "string",
-            "description": "Comma-separated goods or services terms."
+            "description": "Goods or services terms separated by semicolons (e.g. eyeglasses; smartglasses; essential oils). A comma does not separate terms."
           }
         }
       }
@@ -125,7 +159,7 @@
     {
       "name": "findIpAttorneys",
       "url": "https://www.iprwise.com/api/ext/lookup/attorneys",
-      "description": "Search verified local trademark and patent attorneys across 25,000+ profiles.",
+      "description": "Search trademark and patent attorneys in a country across 25,000+ public directory profiles. Verified IPRwise members are listed first.",
       "parameters": {
         "type": "object",
         "required": [
@@ -142,7 +176,12 @@
               "any",
               "trademark",
               "patent"
-            ]
+            ],
+            "description": "Practice filter (default any)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of profiles (1 to 10, default 8)."
           }
         }
       }
@@ -169,6 +208,26 @@
           "country": {
             "type": "string",
             "description": "2-letter authority code (EP, WO, US, CN, JP, KR, DE, TR)."
+          },
+          "inventor": {
+            "type": "string",
+            "description": "Inventor surname or full name."
+          },
+          "date_from": {
+            "type": "string",
+            "description": "Earliest publication date (YYYY-MM-DD)."
+          },
+          "date_to": {
+            "type": "string",
+            "description": "Latest publication date (YYYY-MM-DD)."
+          },
+          "q": {
+            "type": "string",
+            "description": "Raw EPO OPS CQL expression, instead of the other filters."
+          },
+          "range": {
+            "type": "string",
+            "description": "Result range such as 1-10 (at most 25 results per call)."
           }
         }
       }
@@ -176,7 +235,7 @@
     {
       "name": "getEpoPatentDossier",
       "url": "https://www.iprwise.com/api/epo-ops/patent/{doc}",
-      "description": "Retrieve bibliographic details, INPADOC worldwide patent family, and legal status for a patent publication.",
+      "description": "Retrieve the bibliographic record of a patent publication and, with include, its INPADOC worldwide patent family and legal status events.",
       "parameters": {
         "type": "object",
         "required": [
@@ -186,6 +245,67 @@
           "doc": {
             "type": "string",
             "description": "Patent publication number (e.g. EP1000000A1, WO2025012345A1, US10123456B2)."
+          },
+          "include": {
+            "type": "string",
+            "description": "Send family,legal to get the INPADOC family and legal status events. Without it only the bibliographic record may be returned."
+          }
+        }
+      }
+    },
+    {
+      "name": "getWipoRefusalPack",
+      "url": "https://www.iprwise.com/api/ext/lookup/refusal-pack",
+      "description": "Build an answer pack for a WIPO Madrid provisional refusal: last day under the refusing office's own period, Nice 2027 and WIPO MGS check of the refused terms, local agent and power of attorney rules, and local counsel links. Call this first for a refusal, with irn and office, or with office and notification_date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "irn": {
+            "type": "string",
+            "description": "WIPO Madrid International Registration Number (e.g. 1823456)."
+          },
+          "office": {
+            "type": "string",
+            "description": "Two-letter code of the refusing office (e.g. US, EM, TR, CN). Needed when irn is missing or has several refusals."
+          },
+          "notification_date": {
+            "type": "string",
+            "description": "WIPO notification date (YYYY-MM-DD)."
+          },
+          "refused_terms": {
+            "type": "string",
+            "description": "Refused goods or services terms, separated by semicolons."
+          }
+        }
+      }
+    },
+    {
+      "name": "auditIpInvoiceOfficialFee",
+      "url": "https://www.iprwise.com/api/ext/lookup/invoice-audit",
+      "description": "Compare the official trademark filing fee on a foreign associate's invoice with the tariffs of 13 offices (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN) and return LEDES 1998B lines. A difference is a question for the associate, not proof of overbilling.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "office",
+          "classes",
+          "billed_official_fee"
+        ],
+        "properties": {
+          "office": {
+            "type": "string",
+            "description": "Two-letter office code (e.g. US, EM, GB, TR)."
+          },
+          "classes": {
+            "type": "integer",
+            "description": "Number of Nice classes (1 to 45)."
+          },
+          "billed_official_fee": {
+            "type": "number",
+            "description": "Official fee on the invoice, in the office's own currency."
+          },
+          "professional_fee": {
+            "type": "number",
+            "description": "Attorney fee on the invoice (optional; it is not checked)."
           }
         }
       }

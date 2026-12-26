@@ -1,0 +1,77 @@
+# Consistency of versions, counts, rules, translations, manifests and installer scripts.
+# No AI model, no secrets. Run the first check locally with:
+#   python .github/scripts/validate_manifests.py
+name: Validate manifests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  consistency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Manifests, counts and text rules
+        run: python3 .github/scripts/validate_manifests.py
+      - name: YAML files and frontmatter
+        run: |
+          git ls-files -z '*.yml' '*.yaml' | xargs -0 -n 1 yq '.' > /dev/null
+          git ls-files -z 'skills/*.md' 'agents/*.md' '.kimi-plugin/agents/*.md' 'rules/*.mdc' \
+            | xargs -0 -n 1 yq --front-matter=extract '.' > /dev/null
+      - name: Installer scripts
+        run: |
+          bash -n deepseek-harness/kur.sh
+          shellcheck -S warning deepseek-harness/kur.sh
+          pwsh -NoProfile -Command '
+            $errors = $null
+            $file = (Resolve-Path "deepseek-harness/kur.ps1").Path
+            [void][Management.Automation.Language.Parser]::ParseFile($file, [ref]$null, [ref]$errors)
+            $errors | ForEach-Object { Write-Output $_.Message }
+            exit $errors.Count'
+      - name: kur.sh installs into an empty profile
+        run: |
+          export DSH_HOME="$RUNNER_TEMP/dsh"
+          mkdir -p "$DSH_HOME/profiles/desktop"
+          touch "$DSH_HOME/profiles/desktop/cordis.patch.yml"
+          bash deepseek-harness/kur.sh
+          bash deepseek-harness/kur.sh | grep -c 'already up to date' | grep -qx 2
+          test "$(ls "$DSH_HOME/skills" | wc -l)" -eq "$(ls skills | wc -l)"
+
+  # The API and the Claude repository are published separately, so a short mismatch is normal.
+  outside:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ajan
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: asimokat/iprwise-claude-eklenti
+          path: claude
+          persist-credentials: false
+      - name: LobeHub manifest matches the live OpenAPI document
+        run: python3 ajan/.github/scripts/validate_manifests.py --openapi https://www.iprwise.com/openapi.json
+      - name: Shared skills differ only in the connector paragraph
+        if: always()
+        run: |
+          fail=0
+          for s in $(ls ajan/skills claude/skills | grep -E '^[a-z-]+$' | sort -u); do
+            a="ajan/skills/$s/SKILL.md"; c="claude/skills/$s/SKILL.md"
+            if [ ! -f "$a" ] || [ ! -f "$c" ]; then echo "$s: missing in one repository"; fail=1; continue; fi
+            if ! diff <(tr -d '\r' < "$a" | grep -v 'ask the user to connect the IPRwise') \
+                      <(tr -d '\r' < "$c" | grep -v 'ask the user to connect the IPRwise'); then
+              echo "$s: differs outside the connector paragraph"; fail=1
+            fi
+          done
+          exit $fail

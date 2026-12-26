@@ -1,4 +1,4 @@
-# Smithery / Arcade Remote Streamable HTTP MCP Manifest — IPRwise
+# Smithery / Arcade Remote Streamable HTTP MCP manifest: IPRwise
 runtime: remote
 name: com.iprwise/mcp
 displayName: "IPRwise: Trademark, Patent & WIPO IP"

@@ -5,7 +5,7 @@
 [![IPRwise MCP connector](https://glama.ai/mcp/connectors/com.iprwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.iprwise/mcp)
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dasimokat%252Fiprwise-eklenti%26metric%3Drelease)](https://hol.org/registry/plugins/asimokat%2Fiprwise-eklenti)
 
-**[IPRwise](https://www.iprwise.com)**（[iprwise.com/ai](https://www.iprwise.com/ai)）は、弁理士・特許法律事務所・企業の知的財産部門と、世界各国の本人確認済み知財弁護士・現地代理人をダイレクト（プラットフォーム手数料 0%）につなぐグローバル知財ネットワークです。本リポジトリは、ホスト型リモートMCPサーバー `https://www.iprwise.com/mcp` および OpenAPI 3.1 RESTブリッジを通じて、**Dify**、**Coze**、**Kimi**、**Claude**、**ChatGPT**、**Cursor**、**Google Antigravity**、**Gemini CLI / Qwen Code** に **36種の読み取り専用知財ツール**と **6種の知財実務ワークフロースキル（`SKILL.md`）** を提供します。
+**[IPRwise](https://www.iprwise.com)**（[iprwise.com/ai](https://www.iprwise.com/ai)）は、弁理士・特許法律事務所・企業の知的財産部門と、世界各国の本人確認済み知財弁護士・現地代理人をダイレクト（プラットフォーム手数料 0%）につなぐグローバル知財ネットワークです。本リポジトリは、ホスト型リモートMCPサーバー `https://www.iprwise.com/mcp` および OpenAPI 3.1 RESTブリッジを通じて、**Dify**、**Coze**、**Kimi**、**Claude**、**ChatGPT**、**Cursor**、**Google Antigravity**、**Gemini CLI / Qwen Code** に **36種の読み取り専用知財ツール**と **8種の知財実務スキル（`SKILL.md`）**、**6種のエージェント** を提供します。
 
 > **ハルシネーション防止設計：** 191法域の知財法規はすべて公式URLと原文引用付き。法定期限は各庁（JPO・USPTO・EPO・EUIPO・CNIPA・KIPO・トルコ特許庁・WIPO等）の閉庁日カレンダーを反映して算出。指定商品・役務の翻訳はAIの推測ではなく **WIPO Madrid Goods & Services Manager（MGS）の日本語を含む24言語公式データ** と指定官庁ごとの受入可否を照会します。
 
@@ -21,6 +21,8 @@
 | **Coze（ByteDance `coze.com`）** | Coze Plugin Store で **`IPRwise`** を追加、または OpenAPIスキーマをインポートして Bearer `iprw_key_...` を設定。 |
 | **Kimi Code CLI / Kimi Desktop** | `/plugins install https://github.com/asimokat/iprwise-eklenti` を実行後 `/reload`（日本語ロケール `.kimi-plugin/locales/ja.json` 同梱）。 |
 | **Cursor / VS Code / Antigravity / Gemini CLI** | Antigravity: `agy plugin install https://github.com/asimokat/iprwise-eklenti` · Gemini CLI: `gemini extensions install https://github.com/asimokat/iprwise-eklenti` · Cursor/VS Code: Streamable HTTP MCP URL `https://www.iprwise.com/mcp` を登録。 |
+| **LobeChat / LobeHub** | Streamable HTTP MCP サーバーとして `https://www.iprwise.com/mcp` を追加。キー不要の10個のREST関数を使うプラグインマニフェスト `lobe-plugin.json` も同梱。 |
+| **DeepSeek Harness（`~/.dsh`）** | [iprwise.com/ai](https://www.iprwise.com/ai) で個人APIキー（`iprw_key_...`）を無料発行し、`powershell -ExecutionPolicy Bypass -File deepseek-harness\kur.ps1`（Windows）または `bash deepseek-harness/kur.sh`（macOS/Linux）を実行後、アプリを完全に再起動。 |
 
 ---
 
@@ -46,7 +48,30 @@
 
 ---
 
-## 3. プライバシー・セキュリティ・免責事項
+## 3. 8種のスキルと6種のエージェント
+
+| 名称 | 用途 |
+|---|---|
+| `get-started` | ツールの対象範囲、最初の質問例、業務ごとのスキルの選び方。 |
+| `filing-strategy` | 複数国の商標・特許・意匠の出願計画。 |
+| `pre-filing-check` | 庁費用を納付する前の商標出願の事前チェック（先行商標調査ではありません）。 |
+| `foreign-associate` | 海外現地代理人の選定と指示書の作成。 |
+| `refusal-triage` | WIPOマドプロ暫定拒絶通報および各国オフィスアクションの検討。 |
+| `ip-watch-and-leads` | 自社・競合の知財ポートフォリオ監査と官庁別ダイジェスト。 |
+| `invoice-audit` | 現地代理人の請求書に記載された庁費用と公式料金表の照合、LEDES 1998B 明細。 |
+| `patent-dossier` | 公開済み特許のファミリー・法的状態・米国包袋の整理と、USPTO IDS用の引用文献リスト。 |
+| `filing-planner`（エージェント） | 複数国の出願計画を最初から最後まで作成し、1つの比較表にまとめる。 |
+| `pre-filing-auditor`（エージェント） | 庁費用納付前に商品・役務表示、ニース2027年版、マドプロ従属性を点検する。 |
+| `refusal-auditor`（エージェント） | 拒絶案件1件を最初から最後まで検討し、1つの報告書にまとめる。 |
+| `foreign-associate-scout`（エージェント） | 海外現地代理人の選定、請求書庁費用照合（LEDES 1998B）、指示書案を作成する。 |
+| `portfolio-watch-auditor`（エージェント） | 自社・競合のマドプロ・PCT・EPO・USPTOポートフォリオと不使用取消候補を監査する。 |
+| `patent-and-uspto-examiner`（エージェント） | EPO INPADOCファミリー・法的状態、USPTO包袋・TSDR、PTO/SB/08リストを精査する。 |
+
+エージェントは Google Antigravity、Cursor、Kimi で読み込まれます。
+
+---
+
+## 4. プライバシー・セキュリティ・免責事項
 
 - **完全読み取り専用（`readOnlyHint: true`）：** ローカル実行バイナリは一切含まれず、HTTPS経由で `https://www.iprwise.com/mcp` のみを参照します。
 - **クエリ本文の非保存：** 質問文やツール引数はサーバーログに保存されません（無料アカウントで1日300コールまで利用可能、UTC 00:00リセット）。

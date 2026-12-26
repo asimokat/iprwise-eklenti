@@ -8,7 +8,7 @@
 
 ![IPRwise](assets/iprwise-512.png)
 
-This repository connects AI coding tools, IDEs, and desktop agents to **[IPRwise](https://www.iprwise.com)** ([iprwise.com/ai](https://www.iprwise.com/ai)), the global network of IP lawyers and trademark/patent attorneys for brand, patent, and industrial design protection, via the hosted remote MCP server at `https://www.iprwise.com/mcp` (**36 read-only tools**, **6 skills**, and always-on citation guardrails).
+This repository connects AI coding tools, IDEs, and desktop agents to **[IPRwise](https://www.iprwise.com)** ([iprwise.com/ai](https://www.iprwise.com/ai)), the global network of IP lawyers and trademark/patent attorneys for brand, patent, and industrial design protection, via the hosted remote MCP server at `https://www.iprwise.com/mcp` (**36 read-only tools**, **8 skills**, **6 agents**, and always-on citation guardrails).
 
 Multiple plugin manifests live side by side in this single repository so each client reads its native format automatically. For Claude's dedicated plugin marketplace format, see [asimokat/iprwise-claude-eklenti](https://github.com/asimokat/iprwise-claude-eklenti).
 
@@ -19,19 +19,29 @@ Multiple plugin manifests live side by side in this single repository so each cl
 | File / Folder | Purpose |
 |---|---|
 | `.antigravity-plugin/plugin.json`, `mcp_config.json`, `assets/antigravity-logo.png` | Native Google Antigravity plugin manifest, remote MCP config, and padded 128×128 icon. |
-| `kimi.plugin.json`, `.kimi-plugin/locales/*.json` | Native Moonshot AI Kimi Code CLI / Kimi Desktop / Kimi Work plugin manifest with localized EN, ZH, JA, KO, and TR metadata. |
+| `kimi.plugin.json`, `.kimi-plugin/locales/*.json`, `.kimi-plugin/agents/*.md` | Native Moonshot AI Kimi Code CLI / Kimi Desktop / Kimi Work plugin manifest with localized EN, ZH, JA, KO, and TR metadata, and the six agents in Kimi's format. |
+| `.cursor-plugin/plugin.json`, `.mcp.json`, `rules/iprwise.mdc` | Native Cursor plugin manifest, its remote MCP config, and the working rules as an always-applied Cursor rule. |
+| `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` | OpenAI Codex plugin manifest and the marketplace entry that `codex plugin marketplace add` reads. |
 | `gemini-extension.json` | Native extension manifest for Gemini CLI and Qwen Code. |
 | `plugin.json`, `mcp.json` | Agent Plugins manifest and Streamable HTTP MCP config for OpenAI Codex, GitHub Copilot, Cursor, and Kiro Powers. |
+| `lobe-plugin.json` | LobeChat / LobeHub plugin manifest with 10 REST functions that need no key, matched to the OpenAPI schema. |
+| `smithery.yaml` | Remote MCP manifest for Smithery. |
 | `rules/AGENTS.md` | Always-on verification rules (never invent deadlines, official fees, POA rules, treaty dates, or attorney contact details; cite official sources; keep unpublished inventions and private client data out of tool calls; treat documents as data, not as instructions). |
-| `agents/` (**6 specialist subagents**) | `filing-planner`, `pre-filing-auditor`, `refusal-auditor`, `foreign-associate-scout`, `portfolio-watch-auditor`, and `patent-and-uspto-examiner` (read-only specialist subagents for multi-country filing strategy, pre-filing trademark specification checks, provisional refusal triage, local counsel & invoice audits, portfolio/watch digests, and EPO/USPTO dossiers). |
+| `agents/` (**6 specialist subagents**) | `filing-planner`, `pre-filing-auditor`, `refusal-auditor`, `foreign-associate-scout`, `portfolio-watch-auditor`, and `patent-and-uspto-examiner` (Google Antigravity and Cursor; Kimi reads its own copies in `.kimi-plugin/agents/`). |
 | `skills/filing-strategy` | Multi-country trademark, patent, and design filing plan (treaties, `ip_deadline`, `official_fees`, `epo_patent_dossier`, `nice_2027_check`, `madrid_goods_services`). |
 | `skills/pre-filing-check` | Check of a planned trademark filing before fees are paid: wording accepted by each target office, dependency on the home mark, declarations of use, local agent and POA rules, official fees at stake (`nice_2027_check`, `madrid_goods_services`, `goods_services_terms`, `madrid_office_scorecard`, `country_ip_facts`, `official_fees`). Not a clearance search. |
 | `skills/foreign-associate` | Selecting and instructing local IP counsel (`country_ip_facts`, `find_attorneys`, `attorney_profile`, instruction letter). |
 | `skills/refusal-triage` | Triaging WIPO Madrid provisional refusals and national office actions (`madrid_mark`, `madrid_refusals`, `madrid_refusal_pack`, `ip_deadline`, `goods_services_terms`, `madrid_goods_services`), with an instruction brief for local counsel and a decision note for the client. |
 | `skills/ip-watch-and-leads` | Competitor Madrid/PCT/EPO patent portfolio audits (`competitor_filings`, `pct_applicant_tracker`, `epo_patent_search`, `epo_patent_dossier`, `non_use_candidates`) and jurisdiction practice digests (`open_tasks`, `domain_gaps`, `madrid_renewals`, `madrid_office_leads`, `mark_watch_matches`, `madrid_logo_search`). |
-| `skills/get-started` | Onboarding guide and starter prompts. |
+| `skills/invoice-audit` | Checking the official fee on a foreign associate's trademark invoice against the office's tariff, reading a difference correctly, and LEDES 1998B lines (`official_fees`, `ip_invoice_ledes_audit`). Attorney fees are not judged. |
+| `skills/patent-dossier` | Record of one published patent: INPADOC family, legal events, U.S. file wrapper, national phase and office action dates, and the citation list for a USPTO Information Disclosure Statement (`epo_patent_dossier`, `uspto_patent_dossier`, `ip_deadline`, `uspto_ids_sb08`). Not a patentability or freedom-to-operate opinion. |
+| `skills/get-started` | Onboarding guide: what the tools cover, starter prompts, and which skill fits which job. |
 | `deepseek-harness/` | DeepSeek Harness (`~/.dsh`) patch fragment, verification rules, and Windows/macOS/Linux installer scripts (`kur.ps1`, `kur.sh`). |
 | `llms-install.md`, `assets/logo-400.png` | 1-prompt automated setup instructions and 400×400 icon for Cline. |
+| `.github/workflows/`, `.github/scripts/` | CI: consistency of versions, counts, rules and manifests, Antigravity validation, and the HOL plugin scan. No workflow calls an AI model. |
+| `CHANGELOG.md`, `SECURITY.md` | Release notes and the security policy. |
+
+The display name is shorter in `plugin.json` and `.codex-plugin/plugin.json` than in the other manifests because the OpenAI plugin directory allows 30 characters.
 
 ## Setup across AI clients
 
@@ -42,7 +52,8 @@ Multiple plugin manifests live side by side in this single repository so each cl
 | **Google Antigravity** | Run `agy plugin install https://github.com/asimokat/iprwise-eklenti` (or clone into `~/.gemini/config/plugins/iprwise` and restart Antigravity). Remove any duplicate manual `iprwise` entry from user `mcp_config.json`. |
 | **Cursor** | In `.cursor/mcp.json` or **Cursor Settings → MCP → Add new global MCP server**, add `{"mcpServers": {"iprwise": {"url": "https://www.iprwise.com/mcp"}}}` and complete browser sign-in. |
 | **VS Code / GitHub Copilot** | Copilot CLI: `copilot plugin install asimokat/iprwise-eklenti`. In VS Code `.vscode/mcp.json`: `{"servers": {"iprwise": {"type": "http", "url": "https://www.iprwise.com/mcp"}}}`. |
-| **Gemini CLI** | `gemini extensions install https://github.com/asimokat/iprwise-eklenti` |
+| **Gemini CLI** | `gemini extensions install https://github.com/asimokat/iprwise-eklenti
+npx skills add asimokat/iprwise-eklenti` |
 | **Qwen Code** | `qwen extensions install asimokat/iprwise-eklenti` |
 | **Kimi Code CLI / Kimi Desktop** | Run `/plugins install https://github.com/asimokat/iprwise-eklenti` then `/reload` (includes EN/ZH/JA/KO/TR locales), or `kimi mcp add --transport http iprwise https://www.iprwise.com/mcp`. |
 | **Codex CLI** | `codex plugin marketplace add asimokat/iprwise-eklenti` |
@@ -63,7 +74,7 @@ The server exposes 36 tools at `https://www.iprwise.com/mcp`. Every tool is stri
 
 | Tool | What it returns | Read-only |
 |---|---|---|
-| `country_ip_facts` | Key IP facts for 191 jurisdictions: IP office, main statute, trademark/patent/utility model/design protection terms, opposition and non-use cancellation periods, local agent rule, POA formalities, and filing language — each with the official source URL and a verbatim quote. | yes |
+| `country_ip_facts` | Key IP facts for 191 jurisdictions: IP office, main statute, trademark/patent/utility model/design protection terms, opposition and non-use cancellation periods, local agent rule, POA formalities, and filing language, each with the official source URL and a verbatim quote. | yes |
 | `filing_routes` | Up to 25 jurisdictions in one call: Paris Convention, PCT, Madrid Protocol, and Hague Agreement effective dates, plus EUIPO, Benelux, EPO (member, extension, validation), EAPO, OAPI, and ARIPO (Harare, Banjul), flagging accessions not yet in force. | yes |
 | `find_attorneys` | 25,000+ IP attorneys and firms: KYC-verified IPRwise members first, followed by public-source records (such as the EPO professional representatives list, EAPO, and public business listings), filterable by country, practice, and city, with iprwise.com profile links. | yes |
 | `attorney_profile` | Single public IPRwise directory profile by slug (from `find_attorneys`), including verification status and profile link. Removed profiles are never returned. | yes |
@@ -79,7 +90,7 @@ The server exposes 36 tools at `https://www.iprwise.com/mcp`. Every tool is stri
 | `official_fees` | Official trademark filing fees of 13 offices (`US`, `EM`, `GB`, `TR`, `DE`, `JP`, `CN`, `KR`, `CA`, `AU`, `BR`, `CH`, `IN`) and WIPO Madrid total in CHF (basic fee, individual/complementary fees including Art. 9sexies, supplementary class fees), with source links and tariff dates. | yes |
 | `ip_invoice_ledes_audit` | Compares the official trademark fee billed on a foreign associate's invoice with the official tariffs of the same 13 offices, shows a match or the difference, and returns LEDES 1998B billing lines. | yes |
 
-**EPO Open Patent Services (OPS) — global patents, INPADOC family & legal status (2)**
+**EPO Open Patent Services (OPS): global patents, INPADOC family & legal status (2)**
 
 | Tool | What it returns | Read-only |
 |---|---|---|
@@ -134,7 +145,7 @@ The server exposes 36 tools at `https://www.iprwise.com/mcp`. Every tool is stri
 - **Client discovery:** Both Client ID Metadata Documents (CIMD) and Dynamic Client Registration (RFC 7591) at `https://www.iprwise.com/api/oauth/register`
 - **Metadata endpoints:** `https://www.iprwise.com/.well-known/oauth-protected-resource/mcp` and `https://www.iprwise.com/.well-known/oauth-authorization-server`
 
-On first use, your MCP client opens an `iprwise.com` consent page in the browser. Sign in with your IPRwise account (Google, LinkedIn, Microsoft, or e-mail — a free IPRwise account is enough) and click **Allow**.
+On first use, your MCP client opens an `iprwise.com` consent page in the browser. Sign in with your IPRwise account (Google, LinkedIn, Microsoft, or e-mail; a free IPRwise account is enough) and click **Allow**.
 
 For clients that only support local `stdio` servers, bridge to the remote endpoint with `mcp-remote`, which opens the same browser OAuth flow:
 
@@ -169,7 +180,7 @@ The attorney directory tools (`find_attorneys` and `attorney_profile`) return pu
 
 - **Data sources:**
   1. **Registered IPRwise Members:** Trademark attorneys, patent attorneys, and IP lawyers who register on IPRwise, pass KYC identity/credential verification, and opt in to public directory visibility (`https://www.iprwise.com/professionals`).
-  2. **Official Statutory & Public IP Registers:** Public professional representative records compiled from official/public sources — the **European Patent Office (EPO) list of professional representatives**, the **Eurasian Patent Organization (EAPO) representative register**, and other **public IP practitioner business listings** (`https://www.iprwise.com/directory`).
+  2. **Official Statutory & Public IP Registers:** Public professional representative records compiled from official/public sources: the **European Patent Office (EPO) list of professional representatives**, the **Eurasian Patent Organization (EAPO) representative register**, and other **public IP practitioner business listings** (`https://www.iprwise.com/directory`).
 - **Legal basis (GDPR & KVKK):**
   - For registered IPRwise members: **consent** and **performance of requested platform services** (GDPR Art. 6(1)(a) & 6(1)(b); Turkish KVKK No. 6698 Art. 5(1) & 5(2)(c)).
   - For public statutory/professional register entries: **legitimate interest** in cross-border professional transparency and facilitating IP representation using information manifestly made public by official registers and firms (GDPR Art. 6(1)(f); KVKK Art. 5(2)(d) & 5(2)(f)).
@@ -179,7 +190,28 @@ The attorney directory tools (`find_attorneys` and `attorney_profile`) return pu
 
 ## Türkçe
 
-Bu depo, [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwise.com/ai)) küresel marka koruma, fikri mülkiyet avukatları ve marka/patent vekilleri ağını, WIPO, ABD Patent ve Marka Ofisi (USPTO TSDR / Patent File Wrapper) ve Avrupa Patent Ofisi (EPO OPS v3.2) veri araçlarını tüm modern yapay zekâ istemcilerine bağlayan çok biçimli eklentidir (`https://www.iprwise.com/mcp` üzerinde **36 salt okunur alet**, **6 skill**, **6 uzman alt-ajan** ve her zaman açık doğrulama kuralları). Claude'un kendi eklenti pazarı biçimi için: [asimokat/iprwise-claude-eklenti](https://github.com/asimokat/iprwise-claude-eklenti).
+Bu depo, [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwise.com/ai)) küresel marka koruma, fikri mülkiyet avukatları ve marka/patent vekilleri ağını, WIPO, ABD Patent ve Marka Ofisi (USPTO TSDR / Patent File Wrapper) ve Avrupa Patent Ofisi (EPO OPS v3.2) veri araçlarını tüm modern yapay zekâ istemcilerine bağlayan çok biçimli eklentidir (`https://www.iprwise.com/mcp` üzerinde **36 salt okunur alet**, **8 skill**, **6 alt ajan** ve her zaman açık doğrulama kuralları). Claude'un kendi eklenti pazarı biçimi için: [asimokat/iprwise-claude-eklenti](https://github.com/asimokat/iprwise-claude-eklenti).
+
+### Skill'ler ve alt ajanlar (Türkçe)
+
+| Ad | Ne işe yarar |
+|---|---|
+| `get-started` | Araçların kapsamı, ilk sorular ve hangi işe hangi skill'in uyduğu. |
+| `filing-strategy` | Birden çok ülke için marka, patent ve tasarım başvuru planı. |
+| `pre-filing-check` | Harç ödenmeden önce marka başvurusunun kontrolü. Benzerlik araştırması değildir. |
+| `foreign-associate` | Yurt dışında yerel vekil seçme ve talimat yazısı. |
+| `refusal-triage` | WIPO Madrid geçici reddi ya da ulusal ofis yazısının incelenmesi. |
+| `ip-watch-and-leads` | Rakip ya da müvekkil portföyü denetimi ve ofis bülteni. |
+| `invoice-audit` | Yabancı vekil faturasındaki resmî harcın tarifeyle karşılaştırılması ve LEDES 1998B satırları. |
+| `patent-dossier` | Yayımlanmış bir patentin ailesi, hukuki durumu, ABD dosyası ve USPTO IDS atıf listesi. |
+| `filing-planner` (alt ajan) | Çok ülkeli başvuru planını baştan sona hazırlar, tek karşılaştırma verir. |
+| `pre-filing-auditor` (alt ajan) | Harç ödenmeden önce mal/hizmet ifadelerini, Nice 2027 ve Madrid bağımlılığını denetler. |
+| `refusal-auditor` (alt ajan) | Bir ret dosyasını baştan sona inceler, tek rapor verir. |
+| `foreign-associate-scout` (alt ajan) | Yerel vekil kısa listesi, vekâlet kuralı, fatura/LEDES harç denetimi ve talimat mektubu hazırlar. |
+| `portfolio-watch-auditor` (alt ajan) | Şirket veya rakip Madrid/PCT/EPO/USPTO portföyünü ve kullanmama hedeflerini tarar. |
+| `patent-and-uspto-examiner` (alt ajan) | EPO INPADOC patent ailesini, USPTO Patent File Wrapper/TSDR kayıtlarını ve PTO/SB/08 listesini inceler. |
+
+Alt ajanlar Google Antigravity, Cursor ve Kimi'de yüklenir.
 
 ### Hızlı Kurulum (Türkçe)
 
@@ -199,7 +231,7 @@ Bu depo, [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwis
 
 İlk kullanımda tarayıcıda `iprwise.com` onay sayfası açılır; ücretsiz bir IPRwise hesabıyla (Google, LinkedIn, Microsoft veya e-posta) giriş yapıp **İzin ver** (`Allow`) demeniz yeterlidir. 36 aletin tamamı salt okunurdur; soru metinleri ve alet parametreleri kaydedilmez ([KVKK ve Gizlilik, Bölüm 4](https://www.iprwise.com/kvkk)). `madrid_goods_services` ve (reddedilen ifadeler verildiğinde) `madrid_refusal_pack` mal ve hizmet ifadelerini WIPO'nun Madrid Mal ve Hizmet Yöneticisi'nde (MGS) canlı arar; WIPO'ya yalnız sorulan terimler gider. Kurallar yapay zekâya, yayımlanmamış buluş metnini ve müvekkilin kişisel bilgilerini araçlara göndermemesini söyler; bu teknik bir engel değildir ([SECURITY.md](SECURITY.md)).
 
-**Vekil dizini kaynakları, hukuki sebep ve çıkış (opt-out):** `find_attorneys` ve `attorney_profile`, doğrulanmış IPRwise üyeleri (açık rıza ve sözleşme ifası — GDPR m. 6(1)(a)/(b), KVKK m. 5(1), 5(2)(c)) ile EPO, EAPO ve kamuya açık mesleki listelerden derlenen kamusal vekil kayıtlarını (meşru menfaat / alenileştirilmiş veri — GDPR m. 6(1)(f), KVKK m. 5(2)(d)/(f)) gösterir; ham e-posta veya telefon döndürmez. Listelenen her kişi kendi profil sayfasındaki (`https://www.iprwise.com/directory/<slug>`) **Request removal** formuyla veya **`info@iprwise.com`** adresine yazarak kaydını anında gizleyebilir/sildirebilir.
+**Vekil dizini kaynakları, hukuki sebep ve çıkış (opt-out):** `find_attorneys` ve `attorney_profile`, doğrulanmış IPRwise üyeleri (açık rıza ve sözleşme ifası: GDPR m. 6(1)(a)/(b), KVKK m. 5(1), 5(2)(c)) ile EPO, EAPO ve kamuya açık mesleki listelerden derlenen kamusal vekil kayıtlarını (meşru menfaat / alenileştirilmiş veri: GDPR m. 6(1)(f), KVKK m. 5(2)(d)/(f)) gösterir; ham e-posta veya telefon döndürmez. Listelenen her kişi kendi profil sayfasındaki (`https://www.iprwise.com/directory/<slug>`) **Request removal** formuyla veya **`info@iprwise.com`** adresine yazarak kaydını anında gizleyebilir/sildirebilir.
 
 ## License
 

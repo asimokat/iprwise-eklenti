@@ -5,7 +5,7 @@
 [![IPRwise MCP connector](https://glama.ai/mcp/connectors/com.iprwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.iprwise/mcp)
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dasimokat%252Fiprwise-eklenti%26metric%3Drelease)](https://hol.org/registry/plugins/asimokat%2Fiprwise-eklenti)
 
-**[IPRwise](https://www.iprwise.com)**([iprwise.com/ai](https://www.iprwise.com/ai))는 변리사, 특허법인, 기업 지식재산(IP) 법무팀 및 해외로 진출하는 K-브랜드·기술 기업을 전 세계 검증된 현지 변리사·지식재산 변호사와 직접 연결(플랫폼 수수료 0%)하는 글로벌 IP 네트워크입니다. 본 저장소는 호스팅형 원격 MCP 서버(`https://www.iprwise.com/mcp`)와 OpenAPI 3.1 REST 브리지를 통해 **Claude**, **ChatGPT**, **Dify**, **Coze**, **Kimi**, **Cursor**, **Google Antigravity**, **Naver Whale / Chrome 브라우저** 환경에 **36개 읽기 전용 지식재산 도구**와 **6개 해외 출원·거절대응 실무 스킬(`SKILL.md`)**을 제공합니다.
+**[IPRwise](https://www.iprwise.com)**([iprwise.com/ai](https://www.iprwise.com/ai))는 변리사, 특허법인, 기업 지식재산(IP) 법무팀 및 해외로 진출하는 K-브랜드·기술 기업을 전 세계 검증된 현지 변리사·지식재산 변호사와 직접 연결(플랫폼 수수료 0%)하는 글로벌 IP 네트워크입니다. 본 저장소는 호스팅형 원격 MCP 서버(`https://www.iprwise.com/mcp`)와 OpenAPI 3.1 REST 브리지를 통해 **Claude**, **ChatGPT**, **Dify**, **Coze**, **Kimi**, **Cursor**, **Google Antigravity**, **Naver Whale / Chrome 브라우저** 환경에 **36개 읽기 전용 지식재산 도구**와 **8개 해외 출원·거절대응 실무 스킬(`SKILL.md`)**, **6개 에이전트**를 제공합니다.
 
 > **할루시네이션 방지 설계:** 191개 관할권의 지식재산 법규는 공식 출처 URL 및 원문 인용과 함께 제공됩니다. 법정기한 계산기는 한국 특허청(`KIPO`)을 포함한 주요 12개청의 주말 및 공휴일 일정을 자동 반영하며, 지정상품 번역은 AI 추측 대신 **WIPO 마드리드 지정상품·서비스업 매니저(MGS)의 한국어 포함 24개 언어 공식 표기 및 지정국 수리 여부**를 실시간 조회합니다.
 
@@ -21,6 +21,8 @@
 | **Dify (Enterprise / Cloud / Community)** | **Dify Marketplace**에서 **`IPRwise`** 검색 후 설치, [iprwise.com/ai](https://www.iprwise.com/ai) 에서 무료 발급한 개인 API 키(`iprw_key_...`) 입력 |
 | **Coze (`coze.com`) / Kimi (`kimi`)** | Coze 플러그인 스토어에서 `IPRwise` 추가 또는 OpenAPI 스키마 임포트 · Kimi CLI: `/plugins install https://github.com/asimokat/iprwise-eklenti` (한국어 로케일 `.kimi-plugin/locales/ko.json` 내장) |
 | **Cursor / Antigravity / Gemini CLI / Qwen Code** | Antigravity: `agy plugin install https://github.com/asimokat/iprwise-eklenti` · Gemini CLI: `gemini extensions install https://github.com/asimokat/iprwise-eklenti` · Cursor: Streamable HTTP MCP URL `https://www.iprwise.com/mcp` 추가 |
+| **LobeChat / LobeHub** | Streamable HTTP MCP 서버로 `https://www.iprwise.com/mcp` 추가. 키 없이 쓰는 REST 함수 10개를 담은 플러그인 매니페스트 `lobe-plugin.json` 도 포함 |
+| **DeepSeek Harness (`~/.dsh`)** | [iprwise.com/ai](https://www.iprwise.com/ai) 에서 개인 API 키(`iprw_key_...`)를 무료로 발급한 뒤 `powershell -ExecutionPolicy Bypass -File deepseek-harness\kur.ps1`(Windows) 또는 `bash deepseek-harness/kur.sh`(macOS/Linux) 실행 후 앱을 완전히 재시작 |
 
 ---
 
@@ -46,7 +48,30 @@
 
 ---
 
-## 3. 개인정보 보호 및 면책 고지
+## 3. 8개 스킬과 6개 에이전트
+
+| 이름 | 용도 |
+|---|---|
+| `get-started` | 도구의 범위, 첫 질문 예시, 업무별 스킬 선택 안내. |
+| `filing-strategy` | 여러 국가의 상표·특허·디자인 출원 계획. |
+| `pre-filing-check` | 관납료 납부 전 상표 출원 사전 점검(선행상표 조사가 아님). |
+| `foreign-associate` | 해외 현지 대리인 선정과 지시서 작성. |
+| `refusal-triage` | WIPO 마드리드 가거절 통지 및 각국 거절이유통지 검토. |
+| `ip-watch-and-leads` | 자사·경쟁사 IP 포트폴리오 점검과 관청별 다이제스트. |
+| `invoice-audit` | 해외 대리인 청구서의 관납료와 공식 요금표 대조, LEDES 1998B 청구 행. |
+| `patent-dossier` | 공개된 특허의 패밀리·법적 상태·미국 심사기록 정리와 USPTO IDS용 인용문헌 목록. |
+| `filing-planner` (에이전트) | 여러 국가의 출원 계획을 처음부터 끝까지 작성해 하나의 비교표로 제공. |
+| `pre-filing-auditor` (에이전트) | 관납료 납부 전 지정상품 표기, 니스 2027년판 및 마드리드 종속성 위험을 사전 점검. |
+| `refusal-auditor` (에이전트) | 거절 사건 1건을 처음부터 끝까지 검토해 하나의 보고서로 제공. |
+| `foreign-associate-scout` (에이전트) | 해외 현지 대리인 후보 선정, 관납료 청구서 대조(LEDES 1998B) 및 지시서 초안 작성. |
+| `portfolio-watch-auditor` (에이전트) | 자사·경쟁사 마드리드·PCT·EPO·USPTO 포트폴리오 및 불사용 취소 후보 점검. |
+| `patent-and-uspto-examiner` (에이전트) | EPO INPADOC 패밀리·법적 상태, USPTO 심사기록·TSDR 및 PTO/SB/08 목록 검토. |
+
+에이전트는 Google Antigravity, Cursor, Kimi에서 로드됩니다.
+
+---
+
+## 4. 개인정보 보호 및 면책 고지
 
 - **엄격한 읽기 전용(`readOnlyHint: true`):** 로컬 실행 파일이나 바이너리를 포함하지 않으며, HTTPS를 통해 `https://www.iprwise.com/mcp` 만 호출합니다.
 - **질문 본문 미저장:** 사용자의 질문 텍스트와 도구 인자는 서버 로그에 저장되지 않습니다(무료 계정으로 일일 300회 호출 가능, UTC 00:00 초기화).

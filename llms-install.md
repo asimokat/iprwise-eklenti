@@ -34,4 +34,4 @@ IPRwise (`https://www.iprwise.com`) is a hosted remote MCP server for global bra
 
 ## Optional skills
 
-The `skills/` folder of this repository holds six skills in the Agent Skills format (`filing-strategy`, `pre-filing-check`, `foreign-associate`, `refusal-triage`, `ip-watch-and-leads`, and `get-started`). Copy them into the client's skills folder if it supports skills.
+The `skills/` folder of this repository holds eight skills in the Agent Skills format (`filing-strategy`, `pre-filing-check`, `foreign-associate`, `refusal-triage`, `ip-watch-and-leads`, `invoice-audit`, `patent-dossier`, and `get-started`). Copy them into the client's skills folder if it supports skills.

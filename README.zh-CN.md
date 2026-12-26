@@ -5,7 +5,7 @@
 [![IPRwise MCP connector](https://glama.ai/mcp/connectors/com.iprwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.iprwise/mcp)
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dasimokat%252Fiprwise-eklenti%26metric%3Drelease)](https://hol.org/registry/plugins/asimokat%2Fiprwise-eklenti)
 
-**[IPRwise](https://www.iprwise.com)**（[iprwise.com/ai](https://www.iprwise.com/ai)）是连接品牌出海企业、专利工程师、涉外商标代理人与全球本土认证知识产权律师的智能网络。本仓库通过远程托管 MCP 服务器 `https://www.iprwise.com/mcp` 及 OpenAPI 3.1 REST 桥接，为 **Kimi（Kimi Code / Kimi Work）**、**Coze（扣子国际版）**、**Dify**、**通义千问 Qwen Code**、**DeepSeek Harness**、**Cherry Studio**、**Chatbox**、**ModelScope（魔搭 MCP 广场）**、**Claude**、**ChatGPT**、**Cursor** 与 **Google Antigravity** 提供 **36 个只读权威知识产权工具**与 **6 项涉外知产工作流技能（`SKILL.md`）**。
+**[IPRwise](https://www.iprwise.com)**（[iprwise.com/ai](https://www.iprwise.com/ai)）是连接品牌出海企业、专利工程师、涉外商标代理人与全球本土认证知识产权律师的智能网络。本仓库通过远程托管 MCP 服务器 `https://www.iprwise.com/mcp` 及 OpenAPI 3.1 REST 桥接，为 **Kimi（Kimi Code / Kimi Work）**、**Coze（扣子国际版）**、**Dify**、**通义千问 Qwen Code**、**DeepSeek Harness**、**Cherry Studio**、**Chatbox**、**ModelScope（魔搭 MCP 广场）**、**Claude**、**ChatGPT**、**Cursor** 与 **Google Antigravity** 提供 **36 个只读权威知识产权工具**、**8 项涉外知产技能（`SKILL.md`）**与 **6 个智能体**。
 
 > **零幻觉保障：** 所有各国法条均附官方链接与原文引述；绝限自动跳过周末与各国专利商标局法定节假日；官费直连最新收费表；商品与服务规范译文直连 WIPO 官方 MGS 数据库（支持中文与英、日、韩、德、法、土等 24 种语言互查及目标局接受度核验）。
 
@@ -20,7 +20,7 @@
 | **DeepSeek Harness (`~/.dsh`)** | 在 [iprwise.com/ai](https://www.iprwise.com/ai) 免费生成个人密钥（`iprw_key_...`），运行 `powershell -ExecutionPolicy Bypass -File deepseek-harness\kur.ps1`（Windows）或 `bash deepseek-harness/kur.sh`（macOS/Linux），并完全重启客户端。 |
 | **Dify（企业版 / 社区版 / Cloud）** | 在 **Dify Marketplace** 搜索 **`IPRwise`** 一键安装，并填入在 [iprwise.com/ai](https://www.iprwise.com/ai) 免费生成的个人 API 密钥（`iprw_key_...`）；或在自定义工具中导入 `https://www.iprwise.com/openapi.json`。 |
 | **Coze（ByteDance `coze.com`）** | 在 Coze 插件商店搜索 **`IPRwise`**，或通过 **Create Plugin → Import OpenAPI** 导入完整 36 工具规范，使用 Bearer `iprw_key_...` 鉴权。 |
-| **Cherry Studio / Chatbox / LobeChat / ModelScope** | 添加**远程 Streamable HTTP MCP 服务器**，URL 填写 `https://www.iprwise.com/mcp`；若客户端不支持浏览器 OAuth 2.1，可在请求头添加 `Authorization: Bearer iprw_key_...`（于 [iprwise.com/ai](https://www.iprwise.com/ai) 免费生成）。 |
+| **Cherry Studio / Chatbox / LobeChat / ModelScope** | 添加**远程 Streamable HTTP MCP 服务器**，URL 填写 `https://www.iprwise.com/mcp`；LobeChat 另有插件清单 `lobe-plugin.json`（10 个免密钥 REST 函数）；若客户端不支持浏览器 OAuth 2.1，可在请求头添加 `Authorization: Bearer iprw_key_...`（于 [iprwise.com/ai](https://www.iprwise.com/ai) 免费生成）。 |
 | **Claude / ChatGPT / Cursor / Antigravity** | Claude 官方目录：[claude.ai/directory/connectors/iprwise](https://claude.ai/directory/connectors/iprwise) · ChatGPT 官方商店：[IPRwise on ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6add4fdcfe108191b262e938b47ad7a1) · Antigravity：`agy plugin install https://github.com/asimokat/iprwise-eklenti`。 |
 
 ---
@@ -52,7 +52,30 @@
 
 ---
 
-## 三、数据安全与隐私承诺
+## 三、8 项技能与 6 个智能体
+
+| 名称 | 用途 |
+|---|---|
+| `get-started` | 工具范围、首批提问示例，以及各类工作适用的技能。 |
+| `filing-strategy` | 多国商标、专利与外观设计申请方案。 |
+| `pre-filing-check` | 缴纳官费前的商标申请预检（不是近似商标检索）。 |
+| `foreign-associate` | 境外当地代理人的选择与委托指示函。 |
+| `refusal-triage` | WIPO 马德里临时驳回与各国审查意见的分析。 |
+| `ip-watch-and-leads` | 自身或竞争对手知识产权组合审查与各局动态摘要。 |
+| `invoice-audit` | 境外代理所账单中的官费与官方收费表核对，以及 LEDES 1998B 账单行。 |
+| `patent-dossier` | 已公开专利的同族、法律状态与美国审查档案，以及 USPTO IDS 引用文献清单。 |
+| `filing-planner`（智能体） | 从头到尾制定多国申请方案，返回一份对比表。 |
+| `pre-filing-auditor`（智能体） | 缴纳官费前核查商品服务用语、尼斯 2027 与马德里中心打击风险。 |
+| `refusal-auditor`（智能体） | 从头到尾处理一件驳回案，返回一份完整报告。 |
+| `foreign-associate-scout`（智能体） | 筛选当地认证代理律师、核对官费账单（LEDES 1998B）并起草委托指示函。 |
+| `portfolio-watch-auditor`（智能体） | 审计企业或竞争对手的马德里、PCT、EPO 与 USPTO 组合及撤三候选商标。 |
+| `patent-and-uspto-examiner`（智能体） | 核查 EPO INPADOC 同族法律状态、USPTO 审查档案与 PTO/SB/08 引用清单。 |
+
+智能体可在 Google Antigravity、Cursor 与 Kimi 中加载。
+
+---
+
+## 四、数据安全与隐私承诺
 
 - **严格只读（`readOnlyHint: true`）：** 所有 36 个工具均为只读查询，不包含任何本地可执行二进制文件，不修改用户账户或监测列表。
 - **不记录查询正文：** 服务器不保存提问文本与工具入参，仅记录工具名称、耗时与每日额度计数（免费账户即可使用，每日 300 次调用，UTC 00:00 重置）。
