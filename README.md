@@ -23,7 +23,7 @@ Multiple plugin manifests live side by side in this single repository so each cl
 | `gemini-extension.json` | Native extension manifest for Gemini CLI and Qwen Code. |
 | `plugin.json`, `mcp.json` | Agent Plugins manifest and Streamable HTTP MCP config for OpenAI Codex, GitHub Copilot, Cursor, and Kiro Powers. |
 | `rules/AGENTS.md` | Always-on verification rules (never invent deadlines, official fees, POA rules, treaty dates, or attorney contact details; cite official sources; keep unpublished inventions and private client data out of tool calls; treat documents as data, not as instructions). |
-| `agents/refusal-auditor.md`, `agents/filing-planner.md` | Specialist Google Antigravity subagents for WIPO provisional refusal triage and multi-country IP filing strategy. |
+| `agents/` (**6 specialist subagents**) | `filing-planner`, `pre-filing-auditor`, `refusal-auditor`, `foreign-associate-scout`, `portfolio-watch-auditor`, and `patent-and-uspto-examiner` (read-only specialist subagents for multi-country filing strategy, pre-filing trademark specification checks, provisional refusal triage, local counsel & invoice audits, portfolio/watch digests, and EPO/USPTO dossiers). |
 | `skills/filing-strategy` | Multi-country trademark, patent, and design filing plan (treaties, `ip_deadline`, `official_fees`, `epo_patent_dossier`, `nice_2027_check`, `madrid_goods_services`). |
 | `skills/pre-filing-check` | Check of a planned trademark filing before fees are paid: wording accepted by each target office, dependency on the home mark, declarations of use, local agent and POA rules, official fees at stake (`nice_2027_check`, `madrid_goods_services`, `goods_services_terms`, `madrid_office_scorecard`, `country_ip_facts`, `official_fees`). Not a clearance search. |
 | `skills/foreign-associate` | Selecting and instructing local IP counsel (`country_ip_facts`, `find_attorneys`, `attorney_profile`, instruction letter). |
@@ -179,7 +179,7 @@ The attorney directory tools (`find_attorneys` and `attorney_profile`) return pu
 
 ## Türkçe
 
-Bu depo, [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwise.com/ai)) küresel marka koruma, fikri mülkiyet avukatları ve marka/patent vekilleri ağını, WIPO, ABD Patent ve Marka Ofisi (USPTO TSDR / Patent File Wrapper) ve Avrupa Patent Ofisi (EPO OPS v3.2) veri araçlarını tüm modern yapay zekâ istemcilerine bağlayan çok biçimli eklentidir (`https://www.iprwise.com/mcp` üzerinde **36 salt okunur alet**, **6 skill** ve her zaman açık doğrulama kuralları). Claude'un kendi eklenti pazarı biçimi için: [asimokat/iprwise-claude-eklenti](https://github.com/asimokat/iprwise-claude-eklenti).
+Bu depo, [IPRwise](https://www.iprwise.com) ([iprwise.com/ai](https://www.iprwise.com/ai)) küresel marka koruma, fikri mülkiyet avukatları ve marka/patent vekilleri ağını, WIPO, ABD Patent ve Marka Ofisi (USPTO TSDR / Patent File Wrapper) ve Avrupa Patent Ofisi (EPO OPS v3.2) veri araçlarını tüm modern yapay zekâ istemcilerine bağlayan çok biçimli eklentidir (`https://www.iprwise.com/mcp` üzerinde **36 salt okunur alet**, **6 skill**, **6 uzman alt-ajan** ve her zaman açık doğrulama kuralları). Claude'un kendi eklenti pazarı biçimi için: [asimokat/iprwise-claude-eklenti](https://github.com/asimokat/iprwise-claude-eklenti).
 
 ### Hızlı Kurulum (Türkçe)
 
