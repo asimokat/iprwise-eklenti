@@ -1,6 +1,6 @@
 # IPRwise：グローバル商標・特許・WIPO知財インテリジェンス AIプラグイン（36種の読み取り専用MCPツール）
 
-**言語 / Languages:** [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Türkçe](README.md#türkçe)
+**言語 / Languages:** [English](../README.md) · [简体中文](../README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Türkçe](../README.md#türkçe)
 
 [![IPRwise MCP connector](https://glama.ai/mcp/connectors/com.iprwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.iprwise/mcp)
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dasimokat%252Fiprwise-eklenti%26metric%3Drelease)](https://hol.org/registry/plugins/asimokat%2Fiprwise-eklenti)

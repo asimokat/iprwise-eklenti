@@ -12,7 +12,7 @@ This repository connects AI coding tools, IDEs, and desktop agents to **[IPRwise
 
 Multiple plugin manifests live side by side in this single repository so each client reads its native format automatically. For Claude's dedicated plugin marketplace format, see [asimokat/iprwise-claude-eklenti](https://github.com/asimokat/iprwise-claude-eklenti).
 
-**Languages:** **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Türkçe](#türkçe)
+**Languages:** **English** · [简体中文](README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Türkçe](#türkçe)
 
 ## What is inside
 
