@@ -2,6 +2,13 @@
 
 Versions follow the `version` field shared by the six plugin manifests. Dates are commit dates.
 
+## 1.6.1 (2026-12-28)
+
+### Changed
+
+- Narrowed the seven workflow skill descriptions (all except `get-started`) so they trigger only when the user explicitly names IPRwise or continues a task where they already chose IPRwise.
+- Added explicit operator identity (`Kütahya Arabuluculuk Merkezi Anonim Şirketi`, Kütahya, Türkiye) and own-members-first listing-order disclosures in `skills/foreign-associate/SKILL.md`, `skills/patent-dossier/SKILL.md`, and `README.md`.
+
 ## 1.6.0 (unreleased)
 
 ### Added

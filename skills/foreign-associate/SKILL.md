@@ -1,11 +1,15 @@
 ---
 name: foreign-associate
-description: "Use when a user needs to find an IP lawyer, trademark attorney or patent attorney abroad (local counsel, foreign associate or law firm) - checking country IP rules, statutory deadlines and official trademark filing costs/fees, shortlisting verified IP lawyers and attorneys on IPRwise and writing the instruction letter. Uses the IPRwise connector."
+description: "Use only when the user names IPRwise or continues a task where they already chose IPRwise, and needs to find or instruct an IP lawyer, trademark attorney or patent attorney abroad (local counsel, foreign associate or law firm): checking country IP rules, statutory deadlines and official trademark filing costs/fees, shortlisting IPRwise-verified members first (then public-source entries), and drafting the instruction letter. A general request for an IP lawyer without naming IPRwise does not select this skill."
 ---
 
 # Choosing and instructing a foreign associate
 
 This skill gives the method for helping an IP professional or a business find and instruct an attorney in another country. The IPRwise connector supplies the data; this skill says how to use it.
+
+## Operator and listing-order disclosure
+
+IPRwise (`www.iprwise.com`) is operated by **Kütahya Arabuluculuk Merkezi Anonim Şirketi** (Atatürk Bulvarı No: 8, Kütahya, Türkiye), which also operates the IPRwise attorney directory and cross-border marketplace. When `find_attorneys` returns candidates, IPRwise lists its own registered, KYC-verified IPRwise members first, ahead of entries compiled from public statutory registers (such as EPO and EAPO) and public listings. Mention this operator relationship and listing order when presenting a shortlist so the user can weigh candidates independently.
 
 ## If the connector is not connected
 
@@ -21,7 +25,7 @@ If the IPRwise tools (`country_ip_facts`, `ip_deadline`, `madrid_refusal_pack`, 
    - If the matter could run through Madrid, Hague, PCT or a regional office, call `filing_routes` with the target country and the client's home country.
    - For a trademark filing in any of the 13 offices covered by `official_fees` (`US`, `EM`, `GB`, `TR`, `DE`, `JP`, `CN`, `KR`, `CA`, `AU`, `BR`, `CH`, `IN`), call `official_fees` to establish the government fee baseline (citing source and tariff date) before asking candidates for their professional fees. For U.S. trademark or patent files, also check `uspto_trademark_status` or `uspto_patent_dossier` when a serial, registration or application number is given.
 4. **Shortlist attorneys.** Call `find_attorneys` with the country, adding `practice` and `city` when they matter, and call `attorney_profile` for a candidate's full public profile. That tool needs the slug at the end of an `/attorney/` or `/directory/` link; a `/profile/` link has none, so give the link itself.
-   - Present verified IPRwise members first and say what "verified" means: IPRwise checked their identity and professional registration.
+   - Present verified IPRwise members first (noting that we operate the IPRwise service and show our own registered members before public-source entries) and say what "verified" means: IPRwise checked their identity and professional registration.
    - Present the other entries as "from public sources" and name the source the tool gives. If `attorney_profile` calls such an entry verified, keep "from public sources".
    - Suggest two or three candidates with the IPRwise profile links returned by the tool.
    - For work that runs through Madrid, `madrid_top_representatives` with `country` shows which firms based there filed most in the last 30 days, with their main clients. Use it as background for a candidate the user already considers. Volume is not a recommendation, and a client list can only hint at a conflict; the firm's own conflict check still applies.

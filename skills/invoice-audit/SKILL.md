@@ -1,6 +1,6 @@
 ---
 name: invoice-audit
-description: "Use when a user shares a foreign associate's trademark invoice or fee quote and asks whether the official government fee was billed correctly, wants to compare it with the office's own tariff, or needs LEDES 1998B lines for e-billing. Compares the billed official filing fee with the official tariffs of 13 offices, explains a difference before anyone is accused of overbilling, and prepares clean billing lines. Does not judge attorney fees. Uses the IPRwise connector."
+description: "Use only when the user names IPRwise or continues a task where they already chose IPRwise, and shares a foreign associate's trademark invoice or fee quote to check whether the official government fee matches the office's tariff or to generate LEDES 1998B lines for e-billing (13 offices). Does not judge attorney fees. Uses the IPRwise connector."
 ---
 
 # Official fee check on a foreign associate's invoice

@@ -1,6 +1,6 @@
 ---
 name: pre-filing-check
-description: "Use before trademark filing fees are paid, when a user asks what could go wrong with a planned trademark application or Madrid designation - checking the goods and services wording against Nice 2027 and each target office's acceptance in WIPO MGS, terms the office usually cuts, dependency on the home mark, declarations of use, local agent and power of attorney rules, and the official fees at stake. Not a clearance search for earlier marks. Uses the IPRwise connector."
+description: "Use only when the user names IPRwise or continues a task where they already chose IPRwise, before trademark filing fees are paid, to check what could go wrong with a planned trademark application or Madrid designation: Nice 2027 and WIPO MGS wording acceptance, terms an office usually cuts, home-mark dependency, declarations of use, local agent and POA rules, and official fees at stake. Not a clearance search. Uses the IPRwise connector."
 ---
 
 # Trademark check before filing fees are paid

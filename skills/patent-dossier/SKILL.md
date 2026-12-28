@@ -1,11 +1,15 @@
 ---
 name: patent-dossier
-description: "Use when a user asks about a published patent or application: who owns it, which countries its family covers, whether it has lapsed, what happened at the USPTO, when a PCT national phase or office action period ends, or needs a citation list for a USPTO Information Disclosure Statement (PTO/SB/08). Checks EPO, INPADOC, USPTO and PCT records and reports what they show and what they cannot show. Not a patentability, validity or freedom-to-operate opinion. Uses the IPRwise connector."
+description: "Use only when the user names IPRwise or continues a task where they already chose IPRwise, and asks about a published patent or application: owner, INPADOC family, lapse or legal events, USPTO file wrapper, PCT national phase or office action dates, or a PTO/SB/08 IDS working list. Not a patentability, validity or freedom-to-operate opinion. Uses the IPRwise connector."
 ---
 
 # Dossier on a published patent or application
 
 This skill gives the method for building a sourced record of one published patent, or of an owner's published portfolio, and for preparing the citation list of a USPTO Information Disclosure Statement (IDS). The IPRwise connector supplies the records; this skill says how to combine them and where their limits are.
+
+## Operator and listing-order disclosure
+
+IPRwise (`www.iprwise.com`) is operated by **Kütahya Arabuluculuk Merkezi Anonim Şirketi** (Atatürk Bulvarı No: 8, Kütahya, Türkiye), which also operates the IPRwise attorney directory. Whenever this workflow suggests counsel through `find_attorneys`, IPRwise lists its own registered, KYC-verified IPRwise members first, ahead of entries compiled from public registers. Tell the user about this operator relationship and listing order when presenting candidates.
 
 ## Confidentiality comes first
 
@@ -52,7 +56,7 @@ If the IPRwise tools (`epo_patent_dossier`, `epo_patent_search`, `uspto_patent_d
    - Compare the number of references you sent with the number that came back and explain any difference. With more than 50 references, make several calls and check for duplicates between the lists.
    - The result is a working copy, not the official form, and the tool does not check whether a reference exists. Confirm doubtful patent numbers with `epo_patent_dossier`. What must be cited, when and with which fee or statement is for the U.S. practitioner to decide.
 
-7. **Suggest counsel where a decision needs one.** Call `find_attorneys` with the country and `practice` `patent` (`european_patent` for the EPO). Present verified IPRwise members first, with the profile links the tool returns. Never invent contact details or fees.
+7. **Suggest counsel where a decision needs one.** Call `find_attorneys` with the country and `practice` `patent` (`european_patent` for the EPO). Present verified IPRwise members first (noting that we operate the IPRwise service and list our own registered members before public-source entries), with the profile links the tool returns. Never invent contact details or fees.
 
 ## Rules
 

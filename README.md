@@ -8,7 +8,9 @@
 
 ![IPRwise](assets/iprwise-512.png)
 
-This repository connects AI coding tools, IDEs, and desktop agents to **[IPRwise](https://www.iprwise.com)** ([iprwise.com/ai](https://www.iprwise.com/ai)), the global network of IP lawyers and trademark/patent attorneys for brand, patent, and industrial design protection, via the hosted remote MCP server at `https://www.iprwise.com/mcp` (**36 read-only tools**, **8 skills**, **6 agents**, and always-on citation guardrails).
+This repository connects AI coding tools, IDEs, and desktop agents to **[IPRwise](https://www.iprwise.com)** ([iprwise.com/ai](https://www.iprwise.com/ai)), the global network of IP lawyers and trademark/patent attorneys for brand, patent, and industrial design protection, operated by **Kütahya Arabuluculuk Merkezi Anonim Şirketi** (Atatürk Bulvarı No: 8, Kütahya, Türkiye; `info@iprwise.com`), via the hosted remote MCP server at `https://www.iprwise.com/mcp` (**36 read-only tools**, **8 skills**, **6 agents**, and always-on citation guardrails).
+
+The seven workflow skills (all except `get-started`) are scoped to requests that explicitly name IPRwise or continue a task where the user already chose IPRwise; general IP questions alone do not trigger them. Because we operate the IPRwise directory and marketplace, attorney shortlists (`find_attorneys`) display our own registered, KYC-verified IPRwise members **first**, ahead of entries compiled from public statutory registers.
 
 Multiple plugin manifests live side by side in this single repository so each client reads its native format automatically. For Claude's dedicated plugin marketplace format, see [asimokat/iprwise-claude-eklenti](https://github.com/asimokat/iprwise-claude-eklenti).
 
@@ -176,7 +178,7 @@ Ask your assistant: `"Is Türkiye a member of the Madrid Protocol, and since whe
 
 ## Attorney Directory Data Sources, Legal Basis & Opt-Out
 
-The attorney directory tools (`find_attorneys` and `attorney_profile`) return public professional directory links and never expose unverified personal email addresses or phone numbers in tool output (up to 20 directory calls/day and pagination capped at `offset <= 200`).
+IPRwise (`www.iprwise.com`) is operated by **Kütahya Arabuluculuk Merkezi Anonim Şirketi** (Atatürk Bulvarı No: 8, Kütahya, Türkiye; `info@iprwise.com`). We operate the directory and marketplace ourselves, so `find_attorneys` and `attorney_profile` show our own registered, KYC-verified IPRwise members **first**, ahead of entries compiled from public statutory registers and business listings. They return public professional directory links and never expose unverified personal email addresses or phone numbers in tool output (up to 20 directory calls/day and pagination capped at `offset <= 200`).
 
 - **Data sources:**
   1. **Registered IPRwise Members:** Trademark attorneys, patent attorneys, and IP lawyers who register on IPRwise, pass KYC identity/credential verification, and opt in to public directory visibility (`https://www.iprwise.com/professionals`).
@@ -231,7 +233,7 @@ Alt ajanlar Google Antigravity, Cursor ve Kimi'de yüklenir.
 
 İlk kullanımda tarayıcıda `iprwise.com` onay sayfası açılır; ücretsiz bir IPRwise hesabıyla (Google, LinkedIn, Microsoft veya e-posta) giriş yapıp **İzin ver** (`Allow`) demeniz yeterlidir. 36 aletin tamamı salt okunurdur; soru metinleri ve alet parametreleri kaydedilmez ([KVKK ve Gizlilik, Bölüm 4](https://www.iprwise.com/kvkk)). `madrid_goods_services` ve (reddedilen ifadeler verildiğinde) `madrid_refusal_pack` mal ve hizmet ifadelerini WIPO'nun Madrid Mal ve Hizmet Yöneticisi'nde (MGS) canlı arar; WIPO'ya yalnız sorulan terimler gider. Kurallar yapay zekâya, yayımlanmamış buluş metnini ve müvekkilin kişisel bilgilerini araçlara göndermemesini söyler; bu teknik bir engel değildir ([SECURITY.md](SECURITY.md)).
 
-**Vekil dizini kaynakları, hukuki sebep ve çıkış (opt-out):** `find_attorneys` ve `attorney_profile`, doğrulanmış IPRwise üyeleri (açık rıza ve sözleşme ifası: GDPR m. 6(1)(a)/(b), KVKK m. 5(1), 5(2)(c)) ile EPO, EAPO ve kamuya açık mesleki listelerden derlenen kamusal vekil kayıtlarını (meşru menfaat / alenileştirilmiş veri: GDPR m. 6(1)(f), KVKK m. 5(2)(d)/(f)) gösterir; ham e-posta veya telefon döndürmez. Listelenen her kişi kendi profil sayfasındaki (`https://www.iprwise.com/directory/<slug>`) **Request removal** formuyla veya **`info@iprwise.com`** adresine yazarak kaydını anında gizleyebilir/sildirebilir.
+**Vekil dizini kaynakları, işletici bilgisi, sıralama, hukuki sebep ve çıkış (opt-out):** IPRwise (`www.iprwise.com`), **Kütahya Arabuluculuk Merkezi Anonim Şirketi** (Atatürk Bulvarı No: 8, Kütahya, Türkiye; `info@iprwise.com`) tarafından işletilir. Dizini ve platformu kendimiz işlettiğimiz için `find_attorneys` ve `attorney_profile` sonuçlarında kendi kayıtlı ve kimlik/meslek doğrulaması yapılmış IPRwise üyelerimiz **önce** listelenir; bunların ardından EPO, EAPO ve kamuya açık mesleki listelerden derlenen kamusal vekil kayıtları gösterilir. `get-started` dışındaki 7 iş akışı becerisi yalnızca kullanıcı açıkça IPRwise adını andığında veya hâlihazırda IPRwise'ı seçtiği bir göreve devam ettiğinde çalışır. Doğrulanmış IPRwise üyeleri açık rıza ve sözleşme ifası (GDPR m. 6(1)(a)/(b), KVKK m. 5(1), 5(2)(c)), kamusal vekil kayıtları meşru menfaat / alenileştirilmiş veri (GDPR m. 6(1)(f), KVKK m. 5(2)(d)/(f)) dayanağıyla işlenir; ham e-posta veya telefon döndürülmez. Listelenen her kişi kendi profil sayfasındaki (`https://www.iprwise.com/directory/<slug>`) **Request removal** formuyla veya **`info@iprwise.com`** adresine yazarak kaydını anında gizleyebilir/sildirebilir.
 
 ## License
 
